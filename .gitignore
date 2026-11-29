@@ -1,0 +1,12 @@
+# SolidCraft lock and backup files
+.~*.lock
+*.bak
+
+# Local backups of earlier versions (git history replaces these)
+backup/
+
+# Bambu Studio print plates (made locally from the Body/Plate 3MF files)
+*_PrintPlate.3mf
+
+# Claude Code local settings
+.claude/

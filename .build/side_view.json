@@ -1,0 +1,4 @@
+{"commands":[
+ {"command":"solid.move","params":{"bodies":["Dispenser"],"axis":[0,1,0],"angle":"90 deg"}},
+ {"command":"solid.move","params":{"bodies":["Dispenser"],"translate":["0 mm","0 mm","w_out/2"]}}
+]}

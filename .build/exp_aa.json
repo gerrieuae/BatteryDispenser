@@ -1,0 +1,94 @@
+{
+ "commands": [
+  {
+   "command": "file.export_step",
+   "params": {
+    "path": "C:\\Users\\gerri\\SolidcraftDesigns\\aaa-dispenser\\AAA_AA_Dispenser.step",
+    "bodies": [
+     "Body",
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "parameters.export",
+   "params": {
+    "path": "C:\\Users\\gerri\\SolidcraftDesigns\\aaa-dispenser\\parameters_AAA_AA.csv"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Body"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "-90 deg"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Body"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "-X_l"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Plate"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Plate"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "Xp + wall"
+    ]
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "C:\\Users\\gerri\\SolidcraftDesigns\\aaa-dispenser\\AAA_AA_Dispenser_Body.3mf",
+    "bodies": [
+     "Body"
+    ],
+    "quality": "fine"
+   }
+  },
+  {
+   "command": "file.export_3mf",
+   "params": {
+    "path": "C:\\Users\\gerri\\SolidcraftDesigns\\aaa-dispenser\\AAA_AA_Dispenser_Plate.3mf",
+    "bodies": [
+     "Plate"
+    ],
+    "quality": "fine"
+   }
+  }
+ ]
+}

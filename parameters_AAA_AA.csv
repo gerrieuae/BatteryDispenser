@@ -1,0 +1,86 @@
+name,unit,expression,value,comment,favorite
+count_upper,,10,10,Batteries in the front column + upper tray,false
+count_lower,,10,10,Batteries in the rear column + lower tray (at least this many),false
+front_d,mm,10.5 mm,10.5,Front column battery diameter (AAA: 10.5 max per IEC),false
+front_l,mm,44.5 mm,44.5,Front column battery length (AAA: 43.6..44.5),false
+rear_d,mm,14.5 mm,14.5,Rear column battery diameter (AA: 14.5 max per IEC),false
+rear_l,mm,50.5 mm,50.5,Rear column battery length (AA: 49.2..50.5),false
+clear_d,mm,0.8 mm,0.8,Clearance on the diameter: raise if batteries stick in the columns,false
+clear_l_up,mm,0.5 mm,0.5,Front column: clearance on the battery length,false
+clear_l_lo,mm,0 mm,0,Rear column: clearance on the battery length (the plate ribs add a little play),false
+tray_clear,mm,0.5 mm,0.5,Extra room in each tray position,false
+tray_gap,mm,0.5 mm,0.5,"Tray opening = battery diameter + this: exactly one battery lies in the open, the next waits under the overhang",false
+slope,deg,6 deg,6,Floor slope towards the front: raise if batteries do not roll into the tray,false
+lip_h,mm,4.5 mm,4.5,Upper tray lip height: stops the battery rolling off,false
+lip_h_lower,mm,6 mm,6,Lower tray lip height (above the battery centre: the column cannot push it over),false
+tray_short,mm,0 mm,0,Lower tray made this much shorter (the battery tucks under the upper tray),false
+wall,mm,2 mm,2,Wall thickness,false
+floor_t,mm,2 mm,2,Floor between the tunnel and the front column,false
+base_t,mm,4.5 mm,4.5,Base thickness at the front (thinnest point): thick enough for the bottom hook notches under the lower tray,false
+load_headroom,mm,6 mm,6,"Free height above a full column, for loading",false
+rear_step,mm,14 mm,14,Rear column sticks up this much above the front one,false
+top_chamfer,mm,0.8 mm,0.8,45 deg lead-in at the loading openings (inside; the outside top edge is rounded),false
+round_r,mm,1 mm,1,Radius of the rounded edges (all made in sketches),false
+slit_w,mm,3 mm,3,View slits in the side walls: width,false
+label_size,mm,8 mm,8,Label capital height,false
+label_depth,mm,0.6 mm,0.6,Label engraving depth,false
+rib_h,mm,1.5 mm,1.5,Plate locating ribs: how far they reach into the body,false
+rib_t,mm,1.2 mm,1.2,Plate locating ribs: thickness,false
+fit_c,mm,0.2 mm,0.2,Clearance of the ribs and hooks: raise if the plate is too tight,false
+hook_l,mm,8 mm,8,Snap hook arm length (longer = softer),false
+hook_t,mm,1.6 mm,1.6,Snap hook arm thickness (thicker = stiffer),false
+hook_w,mm,8 mm,8,Snap hook width,false
+barb_d,mm,0.8 mm,0.8,Snap hook barb depth (deeper = holds harder),false
+barb_l,mm,2 mm,2,Snap hook barb length,false
+s_up,mm,front_d + clear_d,11.3,Front column slot depth,false
+s_lo,mm,rear_d + clear_d,15.3,Rear column slot depth and tunnel height,false
+w_up,mm,front_l + clear_l_up,45,Front column inner width (along the battery),false
+w_lo,mm,rear_l + clear_l_lo,50.5,Rear column and tunnel inner width (along the battery),false
+w_max,mm,"max(w_up, w_lo)",50.5,Widest slot,false
+w_out,mm,w_max + rib_h + 2*wall,56,"Outer width (X), body + plate",false
+X_l,mm,-w_max/2 - wall,-27.25,Body outer left face (bed side when printing),false
+Xp,mm,w_max/2 + rib_h,26.75,Joint face: body open side = plate inner face,false
+X_up0,mm,Xp - rib_h - w_up,-19.75,Front slot: left end (battery end stop),false
+X_lo0,mm,Xp - rib_h - w_lo,-25.25,Rear slot and tunnel: left end (battery end stop),false
+X_t,mm,Xp - hook_l,18.75,Snap hook tips,false
+Y_back,mm,3*wall + s_up + s_lo,32.6,Back face,false
+Y_rc0,mm,2*wall + s_up + s_lo,30.6,Rear column: back of the slot,false
+Y_rc1,mm,2*wall + s_up,15.3,Rear column: front of the slot (divider),false
+Y_fc0,mm,wall + s_up,13.3,Front column: back of the slot (divider),false
+Y_fc1,mm,wall,2,Front column: front of the slot (front wall),false
+Y_uli,mm,-(front_d + tray_gap),-11,"Upper tray lip, inner face (room for 1 front battery)",false
+Y_ulo,mm,Y_uli - wall,-13,"Upper tray lip, outer face",false
+Y_lli,mm,Y_ulo - rear_d - tray_gap + tray_short,-28,"Lower tray lip, inner face (1 rear battery past the upper lip)",false
+Y_llo,mm,Y_lli - wall,-30,"Lower tray lip, outer face",false
+rise,,tan(slope),0.105104235266,Floor rise per mm towards the back,false
+zl_rc0,mm,(base_t + (Y_rc0 - Y_lli)*rise),10.6591081866,Lower path floor at the rear column back,false
+zl_rc1,mm,(base_t + (Y_rc1 - Y_lli)*rise),9.051013387,Lower path floor under the divider,false
+zl_ulo,mm,(base_t + (Y_ulo - Y_lli)*rise),6.07656352899,Lower path floor under the upper lip,false
+zl_lli,mm,(base_t + (Y_lli - Y_lli)*rise),4.5,Lower path floor at the lower lip,false
+zu_fc0,mm,(base_t + (Y_fc0 - Y_lli)*rise) + s_lo + floor_t,26.1408049165,Upper path floor at the front column back,false
+zu_fc1,mm,(base_t + (Y_fc1 - Y_lli)*rise) + s_lo + floor_t,24.953127058,Upper path floor at the front wall,false
+zu_0,mm,(base_t + (0 mm - Y_lli)*rise) + s_lo + floor_t,24.7429185874,Upper path floor at the front face,false
+zu_uli,mm,(base_t + (Y_uli - Y_lli)*rise) + s_lo + floor_t,23.5867719995,Upper path floor at the upper lip,false
+in_row,,floor((Y_rc1 - Y_lli) / rear_d),2,Rear batteries lying in the tunnel and lower tray,false
+z_front_top,mm,zu_fc0 + (count_upper - 1)*front_d + load_headroom,126.640804916,Front column top (1 battery is in the tray),false
+z_rear_top,mm,"max(zl_rc0 + max(count_lower - in_row, 1)*rear_d + load_headroom, z_front_top + rear_step)",140.640804916,Rear column top,false
+cap_lower,,in_row + floor((z_rear_top - load_headroom - zl_rc0) / rear_d),10,Rear capacity (can be more than count_lower: the rear column is taller),false
+z_big,mm,z_rear_top + 10 mm,150.640804916,Above everything (open tops),false
+hook_z1,mm,zl_rc0 + 12 mm,22.6591081866,Back hooks: lowest centre,false
+hook_zt,mm,z_rear_top - 12 mm,128.640804916,Back hooks: highest centre,false
+hook_zpitch,mm,"max((hook_zt - hook_z1) / 4, hook_w + 2 mm)",26.4954241825,"Back hooks: centre-to-centre spacing, even (at least hook_w + 2 mm apart)",false
+hook_z2,mm,hook_z1 + 1*hook_zpitch,49.154532369,Back hook 2 centre,false
+hook_z3,mm,hook_z1 + 2*hook_zpitch,75.6499565515,Back hook 3 centre,false
+hook_z4,mm,hook_z1 + 3*hook_zpitch,102.145380734,Back hook 4 centre,false
+hook_z5,mm,hook_z1 + 4*hook_zpitch,128.640804916,Back hook 5 centre,false
+hook_yf,mm,Y_llo + round_r + 1 mm + fit_c + hook_w/2,-23.8,Bottom hooks: frontmost centre (just behind the lower tray lip),false
+hook_yr,mm,Y_back - round_r - 1 mm - fit_c - hook_w/2,26.4,Bottom hooks: rearmost centre (under the back wall),false
+hook_pitch,mm,(hook_yr - hook_yf) / 4,12.55,"Bottom hooks: centre-to-centre spacing, even",false
+hook_y1,mm,hook_yf + 0*hook_pitch,-23.8,Bottom hook 1 centre (1 = front),false
+hook_y2,mm,hook_yf + 1*hook_pitch,-11.25,Bottom hook 2 centre (1 = front),false
+hook_y3,mm,hook_yf + 2*hook_pitch,1.3,Bottom hook 3 centre (1 = front),false
+hook_y4,mm,hook_yf + 3*hook_pitch,13.85,Bottom hook 4 centre (1 = front),false
+hook_y5,mm,hook_yf + 4*hook_pitch,26.4,Bottom hook 5 centre (1 = front),false
+hook_lift,mm,0.3 mm,0.3,Bottom hooks: arm sits this far above the base underside (keeps it off the bottom face),false
+label_upper,text,AAA,,Text on the front,false
+label_lower,text,AA,,Text on the rear step,false
