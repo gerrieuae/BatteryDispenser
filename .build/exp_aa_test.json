@@ -57,7 +57,7 @@
   {
    "command": "file.export_3mf",
    "params": {
-    "path": "C:\\Users\\gerri\\SolidcraftDesigns\\aaa-dispenser\\AAA_AA_Dispenser_Test_Body.3mf",
+    "path": "..\\AAA_AA_Dispenser_Test_Body.3mf",
     "bodies": [
      "Body"
     ],
@@ -67,7 +67,7 @@
   {
    "command": "file.export_3mf",
    "params": {
-    "path": "C:\\Users\\gerri\\SolidcraftDesigns\\aaa-dispenser\\AAA_AA_Dispenser_Test_Plate.3mf",
+    "path": "..\\AAA_AA_Dispenser_Test_Plate.3mf",
     "bodies": [
      "Plate"
     ],

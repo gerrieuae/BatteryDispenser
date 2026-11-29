@@ -1,0 +1,71 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Body"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "-90 deg"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Body"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "-X_l"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Plate"
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "angle": "90 deg"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Plate"
+    ],
+    "translate": [
+     "0 mm",
+     "0 mm",
+     "Xp + wall"
+    ]
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Plate"
+    ],
+    "translate": [
+     "0 mm",
+     "Y_back - Y_llo + 10 mm",
+     "0 mm"
+    ]
+   }
+  }
+ ]
+}

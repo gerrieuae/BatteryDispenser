@@ -4,6 +4,26 @@ A parametric desktop dispenser for AAA batteries, modelled in SolidCraft. Rechar
 
 Two parts that clip together: the **body** and a **side plate**. Both print flat, with no supports and no bridges.
 
+## Pictures
+
+| AAA (NiMH + alkaline) | AAA + AA | AAA + AA test piece |
+|---|---|---|
+| ![AAA dispenser](pictures/AAA_Dispenser_iso.png) | ![AAA + AA dispenser](pictures/AAA_AA_Dispenser_iso.png) | ![AAA + AA test piece](pictures/AAA_AA_Dispenser_Test_iso.png) |
+
+Blue is the body, orange the snap-on side plate.
+
+### Test print: the two snap-on pieces as they print
+
+Body on its left side wall, walls up; plate on its outer face, clips and ribs up. No supports.
+
+**AAA test piece** (`AAA_Dispenser_Test_Body.3mf` + `AAA_Dispenser_Test_Plate.3mf`)
+
+![AAA test piece, print layout](pictures/AAA_Dispenser_Test_print.png)
+
+**AAA + AA test piece** (`AAA_AA_Dispenser_Test_Body.3mf` + `AAA_AA_Dispenser_Test_Plate.3mf`)
+
+![AAA + AA test piece, print layout](pictures/AAA_AA_Dispenser_Test_print.png)
+
 ## Files
 
 | File | What |
@@ -22,6 +42,7 @@ Two parts that clip together: the **body** and a **side plate**. Both print flat
 | `parameters.csv` | Parameter table exported from the design |
 | `.build/` | `gen.py` writes `dispenser.json` (`gen.py aa`: `dispenser_aa.json`, exported with `exp_aa.json`; `gen.py test` / `gen.py aatest`: the two short test pieces), which rebuilds the design from `empty.sc`; `exp.json` exports the 3MF, STEP and CSV; `exp_test.json` exports the test piece; `p1..p5*.png` are pictures of the parts; `gen_v1_onepiece.py`, `gen_v2_noround.py` and `gen_v3_aaa_only.py` are earlier versions (one piece; two parts without rounded edges; one battery size only) |
 | `oldTry/cadquery/` | First version, made in CadQuery (not used any more) |
+| `pictures/` | The pictures above (`solidcraft-cli snapshot --view iso`; print layouts with `.build/view_print_test.json` / `view_print_aa_test.json`) |
 | `backup/` | Local copies of earlier versions (not in the git repo; git history replaces them from here on) |
 
 ## How it works

@@ -3,7 +3,7 @@
   {
    "command": "file.export_step",
    "params": {
-    "path": "C:\\Users\\gerri\\SolidcraftDesigns\\aaa-dispenser\\AAA_Dispenser.step",
+    "path": "..\\AAA_Dispenser.step",
     "bodies": [
      "Body",
      "Plate"
@@ -13,7 +13,7 @@
   {
    "command": "parameters.export",
    "params": {
-    "path": "C:\\Users\\gerri\\SolidcraftDesigns\\aaa-dispenser\\parameters.csv"
+    "path": "..\\parameters.csv"
    }
   },
   {
@@ -73,7 +73,7 @@
   {
    "command": "file.export_3mf",
    "params": {
-    "path": "C:\\Users\\gerri\\SolidcraftDesigns\\aaa-dispenser\\AAA_Dispenser_Body.3mf",
+    "path": "..\\AAA_Dispenser_Body.3mf",
     "bodies": [
      "Body"
     ],
@@ -83,7 +83,7 @@
   {
    "command": "file.export_3mf",
    "params": {
-    "path": "C:\\Users\\gerri\\SolidcraftDesigns\\aaa-dispenser\\AAA_Dispenser_Plate.3mf",
+    "path": "..\\AAA_Dispenser_Plate.3mf",
     "bodies": [
      "Plate"
     ],
