@@ -1,0 +1,3925 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "count_upper",
+    "expression": "10",
+    "comment": "Batteries in the front column + upper tray",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "count_lower",
+    "expression": "10",
+    "comment": "Batteries in the rear column + lower tray (at least this many)",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "label_upper",
+    "expression": "AAA",
+    "comment": "Text on the front",
+    "unit": "text"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "label_lower",
+    "expression": "AAA",
+    "comment": "Text on the rear step",
+    "unit": "text"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "front_d",
+    "expression": "10.5 mm",
+    "comment": "Front column battery diameter (AAA: 10.5 max per IEC)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "front_l",
+    "expression": "44.5 mm",
+    "comment": "Front column battery length (AAA: 43.6..44.5)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rear_d",
+    "expression": "front_d",
+    "comment": "Rear column battery diameter (same as the front)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rear_l",
+    "expression": "front_l",
+    "comment": "Rear column battery length (same as the front)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_d",
+    "expression": "0.8 mm",
+    "comment": "Clearance on the diameter: raise if batteries stick in the columns"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_l_up",
+    "expression": "0.5 mm",
+    "comment": "Front column: clearance on the battery length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "clear_l_lo",
+    "expression": "0.5 mm",
+    "comment": "Rear column: clearance on the battery length (the plate ribs add a little play)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tray_clear",
+    "expression": "0.5 mm",
+    "comment": "Extra room in each tray position"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tray_gap",
+    "expression": "0.5 mm",
+    "comment": "Tray opening = battery diameter + this: exactly one battery lies in the open, the next waits under the overhang"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slope",
+    "expression": "6 deg",
+    "comment": "Floor slope towards the front: raise if batteries do not roll into the tray",
+    "unit": "deg"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_h",
+    "expression": "4.5 mm",
+    "comment": "Upper tray lip height: stops the battery rolling off"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lip_h_lower",
+    "expression": "5.5 mm",
+    "comment": "Lower tray lip height (above the battery centre: the column cannot push it over)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "tray_short",
+    "expression": "0 mm",
+    "comment": "Lower tray made this much shorter (the battery tucks under the upper tray)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "2 mm",
+    "comment": "Wall thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "floor_t",
+    "expression": "2 mm",
+    "comment": "Floor between the tunnel and the front column"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "base_t",
+    "expression": "4.5 mm",
+    "comment": "Base thickness at the front (thinnest point): thick enough for the bottom hook notches under the lower tray"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "load_headroom",
+    "expression": "6 mm",
+    "comment": "Free height above a full column, for loading"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rear_step",
+    "expression": "14 mm",
+    "comment": "Rear column sticks up this much above the front one"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "top_chamfer",
+    "expression": "0.8 mm",
+    "comment": "45 deg lead-in at the loading openings (inside; the outside top edge is rounded)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "round_r",
+    "expression": "1 mm",
+    "comment": "Radius of the rounded edges (all made in sketches)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "slit_w",
+    "expression": "3 mm",
+    "comment": "View slits in the side walls: width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "label_size",
+    "expression": "8 mm",
+    "comment": "Label capital height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "label_depth",
+    "expression": "0.6 mm",
+    "comment": "Label engraving depth"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_h",
+    "expression": "1.5 mm",
+    "comment": "Plate locating ribs: how far they reach into the body"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rib_t",
+    "expression": "1.2 mm",
+    "comment": "Plate locating ribs: thickness"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "fit_c",
+    "expression": "0.2 mm",
+    "comment": "Clearance of the ribs and hooks: raise if the plate is too tight"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_l",
+    "expression": "8 mm",
+    "comment": "Snap hook arm length (longer = softer)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_t",
+    "expression": "1.6 mm",
+    "comment": "Snap hook arm thickness (thicker = stiffer)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_w",
+    "expression": "8 mm",
+    "comment": "Snap hook width"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "barb_d",
+    "expression": "0.8 mm",
+    "comment": "Snap hook barb depth (deeper = holds harder)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "barb_l",
+    "expression": "2 mm",
+    "comment": "Snap hook barb length"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "s_up",
+    "expression": "front_d + clear_d",
+    "comment": "Front column slot depth"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "s_lo",
+    "expression": "rear_d + clear_d",
+    "comment": "Rear column slot depth and tunnel height"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "w_up",
+    "expression": "front_l + clear_l_up",
+    "comment": "Front column inner width (along the battery)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "w_lo",
+    "expression": "rear_l + clear_l_lo",
+    "comment": "Rear column and tunnel inner width (along the battery)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "w_max",
+    "expression": "max(w_up, w_lo)",
+    "comment": "Widest slot"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "w_out",
+    "expression": "w_max + rib_h + 2*wall",
+    "comment": "Outer width (X), body + plate"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "X_l",
+    "expression": "-w_max/2 - wall",
+    "comment": "Body outer left face (bed side when printing)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Xp",
+    "expression": "w_max/2 + rib_h",
+    "comment": "Joint face: body open side = plate inner face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "X_up0",
+    "expression": "Xp - rib_h - w_up",
+    "comment": "Front slot: left end (battery end stop)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "X_lo0",
+    "expression": "Xp - rib_h - w_lo",
+    "comment": "Rear slot and tunnel: left end (battery end stop)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "X_t",
+    "expression": "Xp - hook_l",
+    "comment": "Snap hook tips"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Y_back",
+    "expression": "3*wall + s_up + s_lo",
+    "comment": "Back face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Y_rc0",
+    "expression": "2*wall + s_up + s_lo",
+    "comment": "Rear column: back of the slot"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Y_rc1",
+    "expression": "2*wall + s_up",
+    "comment": "Rear column: front of the slot (divider)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Y_fc0",
+    "expression": "wall + s_up",
+    "comment": "Front column: back of the slot (divider)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Y_fc1",
+    "expression": "wall",
+    "comment": "Front column: front of the slot (front wall)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Y_uli",
+    "expression": "-(front_d + tray_gap)",
+    "comment": "Upper tray lip, inner face (room for 1 front battery)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Y_ulo",
+    "expression": "Y_uli - wall",
+    "comment": "Upper tray lip, outer face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Y_lli",
+    "expression": "Y_ulo - rear_d - tray_gap + tray_short",
+    "comment": "Lower tray lip, inner face (1 rear battery past the upper lip)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "Y_llo",
+    "expression": "Y_lli - wall",
+    "comment": "Lower tray lip, outer face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rise",
+    "expression": "tan(slope)",
+    "comment": "Floor rise per mm towards the back",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zl_rc0",
+    "expression": "(base_t + (Y_rc0 - Y_lli)*rise)",
+    "comment": "Lower path floor at the rear column back"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zl_rc1",
+    "expression": "(base_t + (Y_rc1 - Y_lli)*rise)",
+    "comment": "Lower path floor under the divider"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zl_ulo",
+    "expression": "(base_t + (Y_ulo - Y_lli)*rise)",
+    "comment": "Lower path floor under the upper lip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zl_lli",
+    "expression": "(base_t + (Y_lli - Y_lli)*rise)",
+    "comment": "Lower path floor at the lower lip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zu_fc0",
+    "expression": "(base_t + (Y_fc0 - Y_lli)*rise) + s_lo + floor_t",
+    "comment": "Upper path floor at the front column back"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zu_fc1",
+    "expression": "(base_t + (Y_fc1 - Y_lli)*rise) + s_lo + floor_t",
+    "comment": "Upper path floor at the front wall"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zu_0",
+    "expression": "(base_t + (0 mm - Y_lli)*rise) + s_lo + floor_t",
+    "comment": "Upper path floor at the front face"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "zu_uli",
+    "expression": "(base_t + (Y_uli - Y_lli)*rise) + s_lo + floor_t",
+    "comment": "Upper path floor at the upper lip"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "in_row",
+    "expression": "floor((Y_rc1 - Y_lli) / rear_d)",
+    "comment": "Rear batteries lying in the tunnel and lower tray",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_front_top",
+    "expression": "zu_fc0 + (count_upper - 1)*front_d + load_headroom",
+    "comment": "Front column top (1 battery is in the tray)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_rear_top",
+    "expression": "max(zl_rc0 + max(count_lower - in_row, 1)*rear_d + load_headroom, z_front_top + rear_step)",
+    "comment": "Rear column top"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "cap_lower",
+    "expression": "in_row + floor((z_rear_top - load_headroom - zl_rc0) / rear_d)",
+    "comment": "Rear capacity (can be more than count_lower: the rear column is taller)",
+    "unit": ""
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "z_big",
+    "expression": "z_rear_top + 10 mm",
+    "comment": "Above everything (open tops)"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Outer",
+    "plane": "YZ",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "Y_back",
+      "0 mm"
+     ],
+     [
+      "Y_llo",
+      "0 mm"
+     ],
+     [
+      "Y_llo",
+      "zl_lli + lip_h_lower"
+     ],
+     [
+      "Y_ulo",
+      "zl_lli + lip_h_lower"
+     ],
+     [
+      "Y_ulo",
+      "zu_uli + lip_h"
+     ],
+     [
+      "0 mm",
+      "zu_uli + lip_h"
+     ],
+     [
+      "0 mm",
+      "z_front_top"
+     ],
+     [
+      "Y_fc0",
+      "z_front_top"
+     ],
+     [
+      "Y_fc0",
+      "z_rear_top"
+     ],
+     [
+      "Y_back",
+      "z_rear_top"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "points": [
+     "l10.end",
+     "l1.end",
+     "l2.end",
+     "l4.end",
+     "l6.end",
+     "l8.end",
+     "l9.end"
+    ],
+    "radius": "round_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Body_Block",
+    "sketch": "Sk_Outer",
+    "start_offset": "X_l",
+    "distance": "Xp - X_l",
+    "profiles": "all",
+    "operation": "new",
+    "body_name": "Body"
+   }
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Plate_Block",
+    "sketch": "Sk_Outer",
+    "start_offset": "Xp",
+    "distance": "wall",
+    "profiles": "all",
+    "operation": "new",
+    "body_name": "Plate"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Lower_Path",
+    "plane": "YZ",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "Y_rc0",
+      "zl_rc0"
+     ],
+     [
+      "Y_lli",
+      "zl_lli"
+     ],
+     [
+      "Y_lli",
+      "zl_lli + lip_h_lower"
+     ],
+     [
+      "Y_llo - 1 mm",
+      "zl_lli + lip_h_lower"
+     ],
+     [
+      "Y_llo - 1 mm",
+      "z_big"
+     ],
+     [
+      "Y_ulo",
+      "z_big"
+     ],
+     [
+      "Y_ulo",
+      "zl_ulo + s_lo"
+     ],
+     [
+      "Y_rc1",
+      "zl_rc1 + s_lo"
+     ],
+     [
+      "Y_rc1",
+      "z_big"
+     ],
+     [
+      "Y_rc0",
+      "z_big"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "points": [
+     "l2.end",
+     "l6.end",
+     "l7.end"
+    ],
+    "radius": "round_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Lower_Path",
+    "sketch": "Sk_Lower_Path",
+    "start_offset": "X_lo0",
+    "distance": "w_lo + rib_h",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Upper_Path",
+    "plane": "YZ",
+    "offset": "0 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "Y_fc0",
+      "zu_fc0"
+     ],
+     [
+      "Y_uli",
+      "zu_uli"
+     ],
+     [
+      "Y_uli",
+      "zu_uli + lip_h"
+     ],
+     [
+      "Y_ulo - 1 mm",
+      "zu_uli + lip_h"
+     ],
+     [
+      "Y_ulo - 1 mm",
+      "z_big"
+     ],
+     [
+      "0 mm",
+      "z_big"
+     ],
+     [
+      "0 mm",
+      "zu_0 + s_up"
+     ],
+     [
+      "Y_fc1",
+      "zu_fc1 + s_up"
+     ],
+     [
+      "Y_fc1",
+      "z_big"
+     ],
+     [
+      "Y_fc0",
+      "z_big"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "points": [
+     "l2.end",
+     "l6.end",
+     "l7.end"
+    ],
+    "radius": "round_r"
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Upper_Path",
+    "sketch": "Sk_Upper_Path",
+    "start_offset": "X_up0",
+    "distance": "w_up + rib_h",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Rear_Lead_In",
+    "plane": "XY",
+    "offset": "(z_rear_top - top_chamfer) - 0.1 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "(X_lo0) + 0.1 mm",
+      "(Y_rc1) + 0.1 mm"
+     ],
+     [
+      "Xp - 0.1 mm",
+      "(Y_rc1) + 0.1 mm"
+     ],
+     [
+      "Xp - 0.1 mm",
+      "Y_rc0 - 0.1 mm"
+     ],
+     [
+      "(X_lo0) + 0.1 mm",
+      "Y_rc0 - 0.1 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Rear_Lead_In",
+    "sketch": "Sk_Rear_Lead_In",
+    "distance": "(top_chamfer + 1 mm) + 0.1 mm",
+    "taper": "45 deg",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body",
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Front_Lead_In",
+    "plane": "XY",
+    "offset": "(z_front_top - top_chamfer) - 0.1 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "(X_up0) + 0.1 mm",
+      "(Y_fc1) + 0.1 mm"
+     ],
+     [
+      "Xp - 0.1 mm",
+      "(Y_fc1) + 0.1 mm"
+     ],
+     [
+      "Xp - 0.1 mm",
+      "Y_fc0 - top_chamfer - 1.05 mm"
+     ],
+     [
+      "(X_up0) + 0.1 mm",
+      "Y_fc0 - top_chamfer - 1.05 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Front_Lead_In",
+    "sketch": "Sk_Front_Lead_In",
+    "distance": "(top_chamfer + 1 mm) + 0.1 mm",
+    "taper": "45 deg",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body",
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Rear_Slit",
+    "length": "w_out + 2 mm",
+    "width": "slit_w",
+    "height": "z_rear_top - 8 mm - (zl_rc0 + s_lo + 4 mm)",
+    "corner": [
+     "X_l - 1 mm",
+     "(Y_rc0 + Y_rc1)/2 - slit_w/2",
+     "zl_rc0 + s_lo + 4 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body",
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Front_Slit",
+    "length": "w_out + 2 mm",
+    "width": "slit_w",
+    "height": "z_front_top - 8 mm - (zu_fc0 + s_up + 4 mm)",
+    "corner": [
+     "X_l - 1 mm",
+     "(Y_fc0 + Y_fc1)/2 - slit_w/2",
+     "zu_fc0 + s_up + 4 mm"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body",
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Label_Upper",
+    "plane": "XZ",
+    "flip": "x",
+    "offset": "(0 mm) - 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text_expression": "label_upper",
+    "at": [
+     "rib_h/2",
+     "z_front_top - label_size - 5 mm"
+    ],
+    "height": "label_size",
+    "align": "center",
+    "font": "Arial",
+    "bold": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Label_Upper",
+    "sketch": "Sk_Label_Upper",
+    "distance": "label_depth + 0.05 mm",
+    "direction": "negative",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Label_Lower",
+    "plane": "XZ",
+    "flip": "x",
+    "offset": "(Y_fc0) - 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.text",
+   "params": {
+    "text_expression": "label_lower",
+    "at": [
+     "rib_h/2",
+     "(z_front_top + z_rear_top - round_r)/2 - label_size/2"
+    ],
+    "height": "label_size",
+    "align": "center",
+    "font": "Arial",
+    "bold": true
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Label_Lower",
+    "sketch": "Sk_Label_Lower",
+    "distance": "label_depth + 0.05 mm",
+    "direction": "negative",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Body_Bottom",
+    "plane": "XZ",
+    "offset": "(Y_llo + round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(X_l) + (1)*(-0.01 mm)",
+      "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(0 mm) + (-1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(0 mm) + (-1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(0 mm) + (-1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(0 mm) + (-1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(X_l) + (1)*(-0.01 mm)",
+     "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(X_l) + (1)*(0.2729*round_r)",
+     "-(0 mm) + (-1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Body_Bottom",
+    "sketch": "Sk_Round_Body_Bottom",
+    "distance": "(Y_back - round_r) - (Y_llo + round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Plate_Bottom",
+    "plane": "XZ",
+    "offset": "(Y_llo + round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(0 mm) + (-1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(0 mm) + (-1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(0 mm) + (-1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(0 mm) + (-1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(Xp + wall) + (-1)*(0.2729*round_r)",
+     "-(0 mm) + (-1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Plate_Bottom",
+    "sketch": "Sk_Round_Plate_Bottom",
+    "distance": "(Y_back - round_r) - (Y_llo + round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Body_Lip_Front",
+    "plane": "XY",
+    "offset": "(round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(X_l) + (1)*(-0.01 mm)",
+      "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_llo) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_llo) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_llo) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_llo) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(X_l) + (1)*(-0.01 mm)",
+     "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(X_l) + (1)*(0.2729*round_r)",
+     "(Y_llo) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Body_Lip_Front",
+    "sketch": "Sk_Round_Body_Lip_Front",
+    "distance": "(zl_lli + lip_h_lower - round_r) - (round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Plate_Lip_Front",
+    "plane": "XY",
+    "offset": "(round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_llo) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_llo) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_llo) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_llo) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(Xp + wall) + (-1)*(0.2729*round_r)",
+     "(Y_llo) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Plate_Lip_Front",
+    "sketch": "Sk_Round_Plate_Lip_Front",
+    "distance": "(zl_lli + lip_h_lower - round_r) - (round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Body_Lower_Rail",
+    "plane": "XZ",
+    "offset": "(Y_llo + round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(X_l) + (1)*(-0.01 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(zl_lli + lip_h_lower) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(X_l) + (1)*(-0.01 mm)",
+     "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(X_l) + (1)*(0.2729*round_r)",
+     "-(zl_lli + lip_h_lower) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Body_Lower_Rail",
+    "sketch": "Sk_Round_Body_Lower_Rail",
+    "distance": "(Y_ulo) - (Y_llo + round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Plate_Lower_Rail",
+    "plane": "XZ",
+    "offset": "(Y_llo + round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(zl_lli + lip_h_lower) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(Xp + wall) + (-1)*(0.2729*round_r)",
+     "-(zl_lli + lip_h_lower) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Plate_Lower_Rail",
+    "sketch": "Sk_Round_Plate_Lower_Rail",
+    "distance": "(Y_ulo) - (Y_llo + round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Body_Upper_Lip",
+    "plane": "XY",
+    "offset": "(zl_lli + lip_h_lower) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(X_l) + (1)*(-0.01 mm)",
+      "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_ulo) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_ulo) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_ulo) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_ulo) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(X_l) + (1)*(-0.01 mm)",
+     "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(X_l) + (1)*(0.2729*round_r)",
+     "(Y_ulo) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Body_Upper_Lip",
+    "sketch": "Sk_Round_Body_Upper_Lip",
+    "distance": "(zu_uli + lip_h - round_r) - (zl_lli + lip_h_lower) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Plate_Upper_Lip",
+    "plane": "XY",
+    "offset": "(zl_lli + lip_h_lower) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_ulo) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_ulo) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_ulo) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_ulo) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(Xp + wall) + (-1)*(0.2729*round_r)",
+     "(Y_ulo) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Plate_Upper_Lip",
+    "sketch": "Sk_Round_Plate_Upper_Lip",
+    "distance": "(zu_uli + lip_h - round_r) - (zl_lli + lip_h_lower) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Body_Upper_Rail",
+    "plane": "XZ",
+    "offset": "(Y_ulo + round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(X_l) + (1)*(-0.01 mm)",
+      "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(zu_uli + lip_h) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zu_uli + lip_h) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zu_uli + lip_h) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(zu_uli + lip_h) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(X_l) + (1)*(-0.01 mm)",
+     "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(X_l) + (1)*(0.2729*round_r)",
+     "-(zu_uli + lip_h) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Body_Upper_Rail",
+    "sketch": "Sk_Round_Body_Upper_Rail",
+    "distance": "(0 mm) - (Y_ulo + round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Plate_Upper_Rail",
+    "plane": "XZ",
+    "offset": "(Y_ulo + round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(zu_uli + lip_h) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zu_uli + lip_h) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zu_uli + lip_h) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(zu_uli + lip_h) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(Xp + wall) + (-1)*(0.2729*round_r)",
+     "-(zu_uli + lip_h) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Plate_Upper_Rail",
+    "sketch": "Sk_Round_Plate_Upper_Rail",
+    "distance": "(0 mm) - (Y_ulo + round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Body_Front",
+    "plane": "XY",
+    "offset": "(zu_uli + lip_h) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(X_l) + (1)*(-0.01 mm)",
+      "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "(0 mm) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(0 mm) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(0 mm) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(0 mm) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(X_l) + (1)*(-0.01 mm)",
+     "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(X_l) + (1)*(0.2729*round_r)",
+     "(0 mm) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Body_Front",
+    "sketch": "Sk_Round_Body_Front",
+    "distance": "(z_front_top - round_r) - (zu_uli + lip_h) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Plate_Front",
+    "plane": "XY",
+    "offset": "(zu_uli + lip_h) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(0 mm) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(0 mm) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(0 mm) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(0 mm) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(Xp + wall) + (-1)*(0.2729*round_r)",
+     "(0 mm) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Plate_Front",
+    "sketch": "Sk_Round_Plate_Front",
+    "distance": "(z_front_top - round_r) - (zu_uli + lip_h) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Body_Front_Top",
+    "plane": "XZ",
+    "offset": "(round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(X_l) + (1)*(-0.01 mm)",
+      "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(z_front_top) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_front_top) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_front_top) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(z_front_top) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(X_l) + (1)*(-0.01 mm)",
+     "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(X_l) + (1)*(0.2729*round_r)",
+     "-(z_front_top) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Body_Front_Top",
+    "sketch": "Sk_Round_Body_Front_Top",
+    "distance": "(Y_fc0) - (round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Plate_Front_Top",
+    "plane": "XZ",
+    "offset": "(round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(z_front_top) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_front_top) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_front_top) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(z_front_top) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(Xp + wall) + (-1)*(0.2729*round_r)",
+     "-(z_front_top) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Plate_Front_Top",
+    "sketch": "Sk_Round_Plate_Front_Top",
+    "distance": "(Y_fc0) - (round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Body_Step",
+    "plane": "XY",
+    "offset": "(z_front_top) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(X_l) + (1)*(-0.01 mm)",
+      "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_fc0) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_fc0) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_fc0) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_fc0) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(X_l) + (1)*(-0.01 mm)",
+     "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(X_l) + (1)*(0.2729*round_r)",
+     "(Y_fc0) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Body_Step",
+    "sketch": "Sk_Round_Body_Step",
+    "distance": "(z_rear_top - round_r) - (z_front_top) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Plate_Step",
+    "plane": "XY",
+    "offset": "(z_front_top) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_fc0) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_fc0) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_fc0) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_fc0) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(Xp + wall) + (-1)*(0.2729*round_r)",
+     "(Y_fc0) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Plate_Step",
+    "sketch": "Sk_Round_Plate_Step",
+    "distance": "(z_rear_top - round_r) - (z_front_top) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Body_Rear_Top",
+    "plane": "XZ",
+    "offset": "(Y_fc0 + round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(X_l) + (1)*(-0.01 mm)",
+      "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(z_rear_top) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_rear_top) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_rear_top) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(z_rear_top) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(X_l) + (1)*(-0.01 mm)",
+     "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(X_l) + (1)*(0.2729*round_r)",
+     "-(z_rear_top) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Body_Rear_Top",
+    "sketch": "Sk_Round_Body_Rear_Top",
+    "distance": "(Y_back - round_r) - (Y_fc0 + round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Plate_Rear_Top",
+    "plane": "XZ",
+    "offset": "(Y_fc0 + round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(z_rear_top) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_rear_top) + (1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_rear_top) + (1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(z_rear_top) + (1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(Xp + wall) + (-1)*(0.2729*round_r)",
+     "-(z_rear_top) + (1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Plate_Rear_Top",
+    "sketch": "Sk_Round_Plate_Rear_Top",
+    "distance": "(Y_back - round_r) - (Y_fc0 + round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Body_Back",
+    "plane": "XY",
+    "offset": "(round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(X_l) + (1)*(-0.01 mm)",
+      "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_back) + (-1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_back) + (-1)*(-0.1 mm)"
+     ],
+     [
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_back) + (-1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_back) + (-1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(X_l) + (1)*(-0.01 mm)",
+     "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(X_l) + (1)*(0.2729*round_r)",
+     "(Y_back) + (-1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Body_Back",
+    "sketch": "Sk_Round_Body_Back",
+    "distance": "(z_rear_top - round_r) - (round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Round_Plate_Back",
+    "plane": "XY",
+    "offset": "(round_r) + 0.05 mm"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+     ],
+     [
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_back) + (-1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_back) + (-1)*(-0.1 mm)"
+     ],
+     [
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_back) + (-1)*(-0.01 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.arc.three_point",
+   "params": {
+    "start": [
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_back) + (-1)*(-0.01 mm)"
+    ],
+    "end": [
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
+    ],
+    "through": [
+     "(Xp + wall) + (-1)*(0.2729*round_r)",
+     "(Y_back) + (-1)*(0.2729*round_r)"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Round_Plate_Back",
+    "sketch": "Sk_Round_Plate_Back",
+    "distance": "(z_rear_top - round_r) - (round_r) - 2*0.05 mm",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Ribs",
+    "plane": "YZ"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "Y_rc0 - fit_c - rib_t",
+      "zl_rc0 + s_lo + 5 mm"
+     ],
+     [
+      "Y_rc0 - fit_c",
+      "zl_rc0 + s_lo + 5 mm"
+     ],
+     [
+      "Y_rc0 - fit_c",
+      "z_rear_top - 10 mm"
+     ],
+     [
+      "Y_rc0 - fit_c - rib_t",
+      "z_rear_top - 10 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "Y_rc1 + fit_c",
+      "zl_rc1 + s_lo + 5 mm"
+     ],
+     [
+      "Y_rc1 + fit_c + rib_t",
+      "zl_rc1 + s_lo + 5 mm"
+     ],
+     [
+      "Y_rc1 + fit_c + rib_t",
+      "z_rear_top - 10 mm"
+     ],
+     [
+      "Y_rc1 + fit_c",
+      "z_rear_top - 10 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "Y_fc1 + fit_c",
+      "zu_fc1 + s_up + 5 mm"
+     ],
+     [
+      "Y_fc1 + fit_c + rib_t",
+      "zu_fc1 + s_up + 5 mm"
+     ],
+     [
+      "Y_fc1 + fit_c + rib_t",
+      "z_front_top - 10 mm"
+     ],
+     [
+      "Y_fc1 + fit_c",
+      "z_front_top - 10 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "Y_fc0 - fit_c - rib_t",
+      "zu_fc0 + 5 mm"
+     ],
+     [
+      "Y_fc0 - fit_c",
+      "zu_fc0 + 5 mm"
+     ],
+     [
+      "Y_fc0 - fit_c",
+      "z_front_top - 10 mm"
+     ],
+     [
+      "Y_fc0 - fit_c - rib_t",
+      "z_front_top - 10 mm"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "(Y_rc1 + 2*fit_c + rib_t + 1 mm)",
+      "(base_t + ((Y_rc1 + 2*fit_c + rib_t + 1 mm) - Y_lli)*rise) + fit_c"
+     ],
+     [
+      "(Y_rc0 - 2*fit_c - rib_t - 1 mm)",
+      "(base_t + ((Y_rc0 - 2*fit_c - rib_t - 1 mm) - Y_lli)*rise) + fit_c"
+     ],
+     [
+      "(Y_rc0 - 2*fit_c - rib_t - 1 mm)",
+      "(base_t + ((Y_rc0 - 2*fit_c - rib_t - 1 mm) - Y_lli)*rise) + fit_c + rib_t"
+     ],
+     [
+      "(Y_rc1 + 2*fit_c + rib_t + 1 mm)",
+      "(base_t + ((Y_rc1 + 2*fit_c + rib_t + 1 mm) - Y_lli)*rise) + fit_c + rib_t"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "(Y_fc1 + 2*fit_c + rib_t + 1 mm)",
+      "(base_t + ((Y_fc1 + 2*fit_c + rib_t + 1 mm) - Y_lli)*rise) + s_lo + floor_t + fit_c"
+     ],
+     [
+      "(Y_fc0 - 2*fit_c - rib_t - 1 mm)",
+      "(base_t + ((Y_fc0 - 2*fit_c - rib_t - 1 mm) - Y_lli)*rise) + s_lo + floor_t + fit_c"
+     ],
+     [
+      "(Y_fc0 - 2*fit_c - rib_t - 1 mm)",
+      "(base_t + ((Y_fc0 - 2*fit_c - rib_t - 1 mm) - Y_lli)*rise) + s_lo + floor_t + fit_c + rib_t"
+     ],
+     [
+      "(Y_fc1 + 2*fit_c + rib_t + 1 mm)",
+      "(base_t + ((Y_fc1 + 2*fit_c + rib_t + 1 mm) - Y_lli)*rise) + s_lo + floor_t + fit_c + rib_t"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Ribs",
+    "sketch": "Sk_Ribs",
+    "start_offset": "Xp - rib_h",
+    "distance": "rib_h + 0.01 mm",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_z1",
+    "expression": "zl_rc0 + 12 mm",
+    "comment": "Back hooks: lowest centre"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_zt",
+    "expression": "z_rear_top - 12 mm",
+    "comment": "Back hooks: highest centre"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_zpitch",
+    "expression": "max((hook_zt - hook_z1) / 4, hook_w + 2 mm)",
+    "comment": "Back hooks: centre-to-centre spacing, even (at least hook_w + 2 mm apart)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_z2",
+    "expression": "hook_z1 + 1*hook_zpitch",
+    "comment": "Back hook 2 centre"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_z3",
+    "expression": "hook_z1 + 2*hook_zpitch",
+    "comment": "Back hook 3 centre"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_z4",
+    "expression": "hook_z1 + 3*hook_zpitch",
+    "comment": "Back hook 4 centre"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_z5",
+    "expression": "hook_z1 + 4*hook_zpitch",
+    "comment": "Back hook 5 centre"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_yf",
+    "expression": "Y_llo + round_r + 1 mm + fit_c + hook_w/2",
+    "comment": "Bottom hooks: frontmost centre (just behind the lower tray lip)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_yr",
+    "expression": "Y_back - round_r - 1 mm - fit_c - hook_w/2",
+    "comment": "Bottom hooks: rearmost centre (under the back wall)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_pitch",
+    "expression": "(hook_yr - hook_yf) / 4",
+    "comment": "Bottom hooks: centre-to-centre spacing, even"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_y1",
+    "expression": "hook_yf + 0*hook_pitch",
+    "comment": "Bottom hook 1 centre (1 = front)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_y2",
+    "expression": "hook_yf + 1*hook_pitch",
+    "comment": "Bottom hook 2 centre (1 = front)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_y3",
+    "expression": "hook_yf + 2*hook_pitch",
+    "comment": "Bottom hook 3 centre (1 = front)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_y4",
+    "expression": "hook_yf + 3*hook_pitch",
+    "comment": "Bottom hook 4 centre (1 = front)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_y5",
+    "expression": "hook_yf + 4*hook_pitch",
+    "comment": "Bottom hook 5 centre (1 = front)"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hook_lift",
+    "expression": "0.3 mm",
+    "comment": "Bottom hooks: arm sits this far above the base underside (keeps it off the bottom face)"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Hook1_Root",
+    "length": "wall - 0.1 mm",
+    "width": "1 mm + fit_c + hook_t",
+    "height": "hook_w",
+    "corner": [
+     "Xp + 0.05 mm",
+     "Y_back - 1 mm",
+     "hook_z1 - hook_w/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Hook1_Arm",
+    "length": "hook_l + wall - 0.05 mm",
+    "width": "hook_t",
+    "height": "hook_w",
+    "corner": [
+     "X_t",
+     "Y_back + fit_c",
+     "hook_z1 - hook_w/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Back_Barb1",
+    "plane": "XY",
+    "offset": "hook_z1 - hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t",
+      "Y_back + fit_c"
+     ],
+     [
+      "X_t + barb_d",
+      "Y_back + fit_c - barb_d"
+     ],
+     [
+      "X_t + barb_l",
+      "Y_back + fit_c - barb_d"
+     ],
+     [
+      "X_t + barb_l",
+      "Y_back + fit_c"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Back_Barb1",
+    "sketch": "Sk_Back_Barb1",
+    "distance": "hook_w",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Notch1",
+    "length": "barb_l + 2*fit_c",
+    "width": "barb_d + fit_c + 1 mm",
+    "height": "hook_w + 2*fit_c",
+    "corner": [
+     "X_t - fit_c",
+     "Y_back - barb_d - fit_c",
+     "hook_z1 - hook_w/2 - fit_c"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Hook2_Root",
+    "length": "wall - 0.1 mm",
+    "width": "1 mm + fit_c + hook_t",
+    "height": "hook_w",
+    "corner": [
+     "Xp + 0.05 mm",
+     "Y_back - 1 mm",
+     "hook_z2 - hook_w/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Hook2_Arm",
+    "length": "hook_l + wall - 0.05 mm",
+    "width": "hook_t",
+    "height": "hook_w",
+    "corner": [
+     "X_t",
+     "Y_back + fit_c",
+     "hook_z2 - hook_w/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Back_Barb2",
+    "plane": "XY",
+    "offset": "hook_z2 - hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t",
+      "Y_back + fit_c"
+     ],
+     [
+      "X_t + barb_d",
+      "Y_back + fit_c - barb_d"
+     ],
+     [
+      "X_t + barb_l",
+      "Y_back + fit_c - barb_d"
+     ],
+     [
+      "X_t + barb_l",
+      "Y_back + fit_c"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Back_Barb2",
+    "sketch": "Sk_Back_Barb2",
+    "distance": "hook_w",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Notch2",
+    "length": "barb_l + 2*fit_c",
+    "width": "barb_d + fit_c + 1 mm",
+    "height": "hook_w + 2*fit_c",
+    "corner": [
+     "X_t - fit_c",
+     "Y_back - barb_d - fit_c",
+     "hook_z2 - hook_w/2 - fit_c"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Hook3_Root",
+    "length": "wall - 0.1 mm",
+    "width": "1 mm + fit_c + hook_t",
+    "height": "hook_w",
+    "corner": [
+     "Xp + 0.05 mm",
+     "Y_back - 1 mm",
+     "hook_z3 - hook_w/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Hook3_Arm",
+    "length": "hook_l + wall - 0.05 mm",
+    "width": "hook_t",
+    "height": "hook_w",
+    "corner": [
+     "X_t",
+     "Y_back + fit_c",
+     "hook_z3 - hook_w/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Back_Barb3",
+    "plane": "XY",
+    "offset": "hook_z3 - hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t",
+      "Y_back + fit_c"
+     ],
+     [
+      "X_t + barb_d",
+      "Y_back + fit_c - barb_d"
+     ],
+     [
+      "X_t + barb_l",
+      "Y_back + fit_c - barb_d"
+     ],
+     [
+      "X_t + barb_l",
+      "Y_back + fit_c"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Back_Barb3",
+    "sketch": "Sk_Back_Barb3",
+    "distance": "hook_w",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Notch3",
+    "length": "barb_l + 2*fit_c",
+    "width": "barb_d + fit_c + 1 mm",
+    "height": "hook_w + 2*fit_c",
+    "corner": [
+     "X_t - fit_c",
+     "Y_back - barb_d - fit_c",
+     "hook_z3 - hook_w/2 - fit_c"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Hook4_Root",
+    "length": "wall - 0.1 mm",
+    "width": "1 mm + fit_c + hook_t",
+    "height": "hook_w",
+    "corner": [
+     "Xp + 0.05 mm",
+     "Y_back - 1 mm",
+     "hook_z4 - hook_w/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Hook4_Arm",
+    "length": "hook_l + wall - 0.05 mm",
+    "width": "hook_t",
+    "height": "hook_w",
+    "corner": [
+     "X_t",
+     "Y_back + fit_c",
+     "hook_z4 - hook_w/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Back_Barb4",
+    "plane": "XY",
+    "offset": "hook_z4 - hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t",
+      "Y_back + fit_c"
+     ],
+     [
+      "X_t + barb_d",
+      "Y_back + fit_c - barb_d"
+     ],
+     [
+      "X_t + barb_l",
+      "Y_back + fit_c - barb_d"
+     ],
+     [
+      "X_t + barb_l",
+      "Y_back + fit_c"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Back_Barb4",
+    "sketch": "Sk_Back_Barb4",
+    "distance": "hook_w",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Notch4",
+    "length": "barb_l + 2*fit_c",
+    "width": "barb_d + fit_c + 1 mm",
+    "height": "hook_w + 2*fit_c",
+    "corner": [
+     "X_t - fit_c",
+     "Y_back - barb_d - fit_c",
+     "hook_z4 - hook_w/2 - fit_c"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Hook5_Root",
+    "length": "wall - 0.1 mm",
+    "width": "1 mm + fit_c + hook_t",
+    "height": "hook_w",
+    "corner": [
+     "Xp + 0.05 mm",
+     "Y_back - 1 mm",
+     "hook_z5 - hook_w/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Hook5_Arm",
+    "length": "hook_l + wall - 0.05 mm",
+    "width": "hook_t",
+    "height": "hook_w",
+    "corner": [
+     "X_t",
+     "Y_back + fit_c",
+     "hook_z5 - hook_w/2"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Back_Barb5",
+    "plane": "XY",
+    "offset": "hook_z5 - hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t",
+      "Y_back + fit_c"
+     ],
+     [
+      "X_t + barb_d",
+      "Y_back + fit_c - barb_d"
+     ],
+     [
+      "X_t + barb_l",
+      "Y_back + fit_c - barb_d"
+     ],
+     [
+      "X_t + barb_l",
+      "Y_back + fit_c"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Back_Barb5",
+    "sketch": "Sk_Back_Barb5",
+    "distance": "hook_w",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Back_Notch5",
+    "length": "barb_l + 2*fit_c",
+    "width": "barb_d + fit_c + 1 mm",
+    "height": "hook_w + 2*fit_c",
+    "corner": [
+     "X_t - fit_c",
+     "Y_back - barb_d - fit_c",
+     "hook_z5 - hook_w/2 - fit_c"
+    ],
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Bottom_Pocket1",
+    "plane": "XZ",
+    "offset": "hook_y1 - hook_w/2 - fit_c"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t - 1 mm",
+      "1 mm"
+     ],
+     [
+      "Xp + 1 mm",
+      "1 mm"
+     ],
+     [
+      "Xp + 1 mm",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t + barb_l + fit_c",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t + barb_l + fit_c",
+      "-(hook_lift + hook_t + barb_d + fit_c)"
+     ],
+     [
+      "X_t - fit_c",
+      "-(hook_lift + hook_t + barb_d + fit_c)"
+     ],
+     [
+      "X_t - fit_c",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t - 1 mm",
+      "-(hook_lift + hook_t + fit_c)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Bottom_Pocket1",
+    "sketch": "Sk_Bottom_Pocket1",
+    "distance": "hook_w + 2*fit_c",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Bottom_Hook1_Arm",
+    "length": "hook_l + wall - round_r",
+    "width": "hook_w",
+    "height": "hook_t",
+    "corner": [
+     "X_t",
+     "hook_y1 - hook_w/2",
+     "hook_lift"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Bottom_Barb1",
+    "plane": "XZ",
+    "offset": "hook_y1 - hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t",
+      "-(hook_lift + hook_t)"
+     ],
+     [
+      "X_t + barb_d",
+      "-(hook_lift + hook_t + barb_d)"
+     ],
+     [
+      "X_t + barb_l",
+      "-(hook_lift + hook_t + barb_d)"
+     ],
+     [
+      "X_t + barb_l",
+      "-(hook_lift + hook_t)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Bottom_Barb1",
+    "sketch": "Sk_Bottom_Barb1",
+    "distance": "hook_w",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Bottom_Pocket2",
+    "plane": "XZ",
+    "offset": "hook_y2 - hook_w/2 - fit_c"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t - 1 mm",
+      "1 mm"
+     ],
+     [
+      "Xp + 1 mm",
+      "1 mm"
+     ],
+     [
+      "Xp + 1 mm",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t + barb_l + fit_c",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t + barb_l + fit_c",
+      "-(hook_lift + hook_t + barb_d + fit_c)"
+     ],
+     [
+      "X_t - fit_c",
+      "-(hook_lift + hook_t + barb_d + fit_c)"
+     ],
+     [
+      "X_t - fit_c",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t - 1 mm",
+      "-(hook_lift + hook_t + fit_c)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Bottom_Pocket2",
+    "sketch": "Sk_Bottom_Pocket2",
+    "distance": "hook_w + 2*fit_c",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Bottom_Hook2_Arm",
+    "length": "hook_l + wall - round_r",
+    "width": "hook_w",
+    "height": "hook_t",
+    "corner": [
+     "X_t",
+     "hook_y2 - hook_w/2",
+     "hook_lift"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Bottom_Barb2",
+    "plane": "XZ",
+    "offset": "hook_y2 - hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t",
+      "-(hook_lift + hook_t)"
+     ],
+     [
+      "X_t + barb_d",
+      "-(hook_lift + hook_t + barb_d)"
+     ],
+     [
+      "X_t + barb_l",
+      "-(hook_lift + hook_t + barb_d)"
+     ],
+     [
+      "X_t + barb_l",
+      "-(hook_lift + hook_t)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Bottom_Barb2",
+    "sketch": "Sk_Bottom_Barb2",
+    "distance": "hook_w",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Bottom_Pocket3",
+    "plane": "XZ",
+    "offset": "hook_y3 - hook_w/2 - fit_c"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t - 1 mm",
+      "1 mm"
+     ],
+     [
+      "Xp + 1 mm",
+      "1 mm"
+     ],
+     [
+      "Xp + 1 mm",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t + barb_l + fit_c",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t + barb_l + fit_c",
+      "-(hook_lift + hook_t + barb_d + fit_c)"
+     ],
+     [
+      "X_t - fit_c",
+      "-(hook_lift + hook_t + barb_d + fit_c)"
+     ],
+     [
+      "X_t - fit_c",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t - 1 mm",
+      "-(hook_lift + hook_t + fit_c)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Bottom_Pocket3",
+    "sketch": "Sk_Bottom_Pocket3",
+    "distance": "hook_w + 2*fit_c",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Bottom_Hook3_Arm",
+    "length": "hook_l + wall - round_r",
+    "width": "hook_w",
+    "height": "hook_t",
+    "corner": [
+     "X_t",
+     "hook_y3 - hook_w/2",
+     "hook_lift"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Bottom_Barb3",
+    "plane": "XZ",
+    "offset": "hook_y3 - hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t",
+      "-(hook_lift + hook_t)"
+     ],
+     [
+      "X_t + barb_d",
+      "-(hook_lift + hook_t + barb_d)"
+     ],
+     [
+      "X_t + barb_l",
+      "-(hook_lift + hook_t + barb_d)"
+     ],
+     [
+      "X_t + barb_l",
+      "-(hook_lift + hook_t)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Bottom_Barb3",
+    "sketch": "Sk_Bottom_Barb3",
+    "distance": "hook_w",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Bottom_Pocket4",
+    "plane": "XZ",
+    "offset": "hook_y4 - hook_w/2 - fit_c"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t - 1 mm",
+      "1 mm"
+     ],
+     [
+      "Xp + 1 mm",
+      "1 mm"
+     ],
+     [
+      "Xp + 1 mm",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t + barb_l + fit_c",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t + barb_l + fit_c",
+      "-(hook_lift + hook_t + barb_d + fit_c)"
+     ],
+     [
+      "X_t - fit_c",
+      "-(hook_lift + hook_t + barb_d + fit_c)"
+     ],
+     [
+      "X_t - fit_c",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t - 1 mm",
+      "-(hook_lift + hook_t + fit_c)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Bottom_Pocket4",
+    "sketch": "Sk_Bottom_Pocket4",
+    "distance": "hook_w + 2*fit_c",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Bottom_Hook4_Arm",
+    "length": "hook_l + wall - round_r",
+    "width": "hook_w",
+    "height": "hook_t",
+    "corner": [
+     "X_t",
+     "hook_y4 - hook_w/2",
+     "hook_lift"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Bottom_Barb4",
+    "plane": "XZ",
+    "offset": "hook_y4 - hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t",
+      "-(hook_lift + hook_t)"
+     ],
+     [
+      "X_t + barb_d",
+      "-(hook_lift + hook_t + barb_d)"
+     ],
+     [
+      "X_t + barb_l",
+      "-(hook_lift + hook_t + barb_d)"
+     ],
+     [
+      "X_t + barb_l",
+      "-(hook_lift + hook_t)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Bottom_Barb4",
+    "sketch": "Sk_Bottom_Barb4",
+    "distance": "hook_w",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Bottom_Pocket5",
+    "plane": "XZ",
+    "offset": "hook_y5 - hook_w/2 - fit_c"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t - 1 mm",
+      "1 mm"
+     ],
+     [
+      "Xp + 1 mm",
+      "1 mm"
+     ],
+     [
+      "Xp + 1 mm",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t + barb_l + fit_c",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t + barb_l + fit_c",
+      "-(hook_lift + hook_t + barb_d + fit_c)"
+     ],
+     [
+      "X_t - fit_c",
+      "-(hook_lift + hook_t + barb_d + fit_c)"
+     ],
+     [
+      "X_t - fit_c",
+      "-(hook_lift + hook_t + fit_c)"
+     ],
+     [
+      "X_t - 1 mm",
+      "-(hook_lift + hook_t + fit_c)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Bottom_Pocket5",
+    "sketch": "Sk_Bottom_Pocket5",
+    "distance": "hook_w + 2*fit_c",
+    "profiles": "all",
+    "operation": "cut",
+    "targets": [
+     "Body"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Bottom_Hook5_Arm",
+    "length": "hook_l + wall - round_r",
+    "width": "hook_w",
+    "height": "hook_t",
+    "corner": [
+     "X_t",
+     "hook_y5 - hook_w/2",
+     "hook_lift"
+    ],
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Sk_Bottom_Barb5",
+    "plane": "XZ",
+    "offset": "hook_y5 - hook_w/2"
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "closed": true,
+    "points": [
+     [
+      "X_t",
+      "-(hook_lift + hook_t)"
+     ],
+     [
+      "X_t + barb_d",
+      "-(hook_lift + hook_t + barb_d)"
+     ],
+     [
+      "X_t + barb_l",
+      "-(hook_lift + hook_t + barb_d)"
+     ],
+     [
+      "X_t + barb_l",
+      "-(hook_lift + hook_t)"
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "name": "Bottom_Barb5",
+    "sketch": "Sk_Bottom_Barb5",
+    "distance": "hook_w",
+    "profiles": "all",
+    "operation": "join",
+    "targets": [
+     "Plate"
+    ]
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Body"
+    ],
+    "color": "#4f8fd6"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Plate"
+    ],
+    "color": "#e8913a"
+   }
+  }
+ ]
+}

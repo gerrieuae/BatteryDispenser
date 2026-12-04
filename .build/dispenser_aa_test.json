@@ -834,7 +834,7 @@
    "params": {
     "name": "Sk_Rear_Lead_In",
     "plane": "XY",
-    "offset": "z_rear_top - top_chamfer"
+    "offset": "(z_rear_top - top_chamfer) - 0.1 mm"
    }
   },
   {
@@ -843,20 +843,20 @@
     "closed": true,
     "points": [
      [
-      "X_lo0",
-      "Y_rc1"
+      "(X_lo0) + 0.1 mm",
+      "(Y_rc1) + 0.1 mm"
      ],
      [
-      "Xp",
-      "Y_rc1"
+      "Xp - 0.1 mm",
+      "(Y_rc1) + 0.1 mm"
      ],
      [
-      "Xp",
-      "Y_rc0"
+      "Xp - 0.1 mm",
+      "Y_rc0 - 0.1 mm"
      ],
      [
-      "X_lo0",
-      "Y_rc0"
+      "(X_lo0) + 0.1 mm",
+      "Y_rc0 - 0.1 mm"
      ]
     ]
    }
@@ -870,7 +870,7 @@
    "params": {
     "name": "Rear_Lead_In",
     "sketch": "Sk_Rear_Lead_In",
-    "distance": "top_chamfer + 1 mm",
+    "distance": "(top_chamfer + 1 mm) + 0.1 mm",
     "taper": "45 deg",
     "profiles": "all",
     "operation": "cut",
@@ -885,7 +885,7 @@
    "params": {
     "name": "Sk_Front_Lead_In",
     "plane": "XY",
-    "offset": "z_front_top - top_chamfer"
+    "offset": "(z_front_top - top_chamfer) - 0.1 mm"
    }
   },
   {
@@ -894,20 +894,20 @@
     "closed": true,
     "points": [
      [
-      "X_up0",
-      "Y_fc1"
+      "(X_up0) + 0.1 mm",
+      "(Y_fc1) + 0.1 mm"
      ],
      [
-      "Xp",
-      "Y_fc1"
+      "Xp - 0.1 mm",
+      "(Y_fc1) + 0.1 mm"
      ],
      [
-      "Xp",
-      "Y_fc0 - top_chamfer - 0.05 mm"
+      "Xp - 0.1 mm",
+      "Y_fc0 - top_chamfer - 1.05 mm"
      ],
      [
-      "X_up0",
-      "Y_fc0 - top_chamfer - 0.05 mm"
+      "(X_up0) + 0.1 mm",
+      "Y_fc0 - top_chamfer - 1.05 mm"
      ]
     ]
    }
@@ -921,7 +921,7 @@
    "params": {
     "name": "Front_Lead_In",
     "sketch": "Sk_Front_Lead_In",
-    "distance": "top_chamfer",
+    "distance": "(top_chamfer + 1 mm) + 0.1 mm",
     "taper": "45 deg",
     "profiles": "all",
     "operation": "cut",
@@ -1025,7 +1025,7 @@
     "text_expression": "label_lower",
     "at": [
      "rib_h/2",
-     "(z_front_top + z_rear_top)/2 - label_size/2"
+     "(z_front_top + z_rear_top - round_r)/2 - label_size/2"
     ],
     "height": "label_size",
     "align": "center",
@@ -1056,7 +1056,7 @@
    "params": {
     "name": "Sk_Round_Body_Bottom",
     "plane": "XZ",
-    "offset": "Y_llo + round_r"
+    "offset": "(Y_llo + round_r) + 0.05 mm"
    }
   },
   {
@@ -1064,24 +1064,24 @@
    "params": {
     "points": [
      [
-      "(X_l) + (1)*(0 mm)",
-      "-(0 mm) + (-1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.01 mm)",
+      "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "-(0 mm) + (-1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "-(0 mm) + (-1)*(-0.05 mm)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(0 mm) + (-1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "-(0 mm) + (-1)*(-0.05 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(0 mm) + (-1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "-(0 mm) + (-1)*(0 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(0 mm) + (-1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1090,12 +1090,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(X_l) + (1)*(0.781*round_r)",
-     "-(0 mm) + (-1)*(0 mm)"
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(0 mm) + (-1)*(-0.01 mm)"
     ],
     "end": [
-     "(X_l) + (1)*(0 mm)",
-     "-(0 mm) + (-1)*(0.781*round_r)"
+     "(X_l) + (1)*(-0.01 mm)",
+     "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(X_l) + (1)*(0.2729*round_r)",
@@ -1112,7 +1112,7 @@
    "params": {
     "name": "Round_Body_Bottom",
     "sketch": "Sk_Round_Body_Bottom",
-    "distance": "(Y_back - round_r) - (Y_llo + round_r)",
+    "distance": "(Y_back - round_r) - (Y_llo + round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1125,7 +1125,7 @@
    "params": {
     "name": "Sk_Round_Plate_Bottom",
     "plane": "XZ",
-    "offset": "Y_llo + round_r"
+    "offset": "(Y_llo + round_r) + 0.05 mm"
    }
   },
   {
@@ -1133,24 +1133,24 @@
    "params": {
     "points": [
      [
-      "(Xp + wall) + (-1)*(0 mm)",
-      "-(0 mm) + (-1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "-(0 mm) + (-1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "-(0 mm) + (-1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(0 mm) + (-1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "-(0 mm) + (-1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(0 mm) + (-1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "-(0 mm) + (-1)*(0 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(0 mm) + (-1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1159,12 +1159,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(Xp + wall) + (-1)*(0.781*round_r)",
-     "-(0 mm) + (-1)*(0 mm)"
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(0 mm) + (-1)*(-0.01 mm)"
     ],
     "end": [
-     "(Xp + wall) + (-1)*(0 mm)",
-     "-(0 mm) + (-1)*(0.781*round_r)"
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "-(0 mm) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(Xp + wall) + (-1)*(0.2729*round_r)",
@@ -1181,7 +1181,7 @@
    "params": {
     "name": "Round_Plate_Bottom",
     "sketch": "Sk_Round_Plate_Bottom",
-    "distance": "(Y_back - round_r) - (Y_llo + round_r)",
+    "distance": "(Y_back - round_r) - (Y_llo + round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1194,7 +1194,7 @@
    "params": {
     "name": "Sk_Round_Body_Lip_Front",
     "plane": "XY",
-    "offset": "round_r"
+    "offset": "(round_r) + 0.05 mm"
    }
   },
   {
@@ -1202,24 +1202,24 @@
    "params": {
     "points": [
      [
-      "(X_l) + (1)*(0 mm)",
-      "(Y_llo) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.01 mm)",
+      "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "(Y_llo) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "(Y_llo) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_llo) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "(Y_llo) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_llo) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "(Y_llo) + (1)*(0 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_llo) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1228,12 +1228,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(X_l) + (1)*(0.781*round_r)",
-     "(Y_llo) + (1)*(0 mm)"
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_llo) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(X_l) + (1)*(0 mm)",
-     "(Y_llo) + (1)*(0.781*round_r)"
+     "(X_l) + (1)*(-0.01 mm)",
+     "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(X_l) + (1)*(0.2729*round_r)",
@@ -1250,7 +1250,7 @@
    "params": {
     "name": "Round_Body_Lip_Front",
     "sketch": "Sk_Round_Body_Lip_Front",
-    "distance": "(zl_lli + lip_h_lower - round_r) - (round_r)",
+    "distance": "(zl_lli + lip_h_lower - round_r) - (round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1263,7 +1263,7 @@
    "params": {
     "name": "Sk_Round_Plate_Lip_Front",
     "plane": "XY",
-    "offset": "round_r"
+    "offset": "(round_r) + 0.05 mm"
    }
   },
   {
@@ -1271,24 +1271,24 @@
    "params": {
     "points": [
      [
-      "(Xp + wall) + (-1)*(0 mm)",
-      "(Y_llo) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "(Y_llo) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "(Y_llo) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_llo) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "(Y_llo) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_llo) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "(Y_llo) + (1)*(0 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_llo) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1297,12 +1297,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(Xp + wall) + (-1)*(0.781*round_r)",
-     "(Y_llo) + (1)*(0 mm)"
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_llo) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(Xp + wall) + (-1)*(0 mm)",
-     "(Y_llo) + (1)*(0.781*round_r)"
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "(Y_llo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(Xp + wall) + (-1)*(0.2729*round_r)",
@@ -1319,7 +1319,7 @@
    "params": {
     "name": "Round_Plate_Lip_Front",
     "sketch": "Sk_Round_Plate_Lip_Front",
-    "distance": "(zl_lli + lip_h_lower - round_r) - (round_r)",
+    "distance": "(zl_lli + lip_h_lower - round_r) - (round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1332,7 +1332,7 @@
    "params": {
     "name": "Sk_Round_Body_Lower_Rail",
     "plane": "XZ",
-    "offset": "Y_llo + round_r"
+    "offset": "(Y_llo + round_r) + 0.05 mm"
    }
   },
   {
@@ -1340,24 +1340,24 @@
    "params": {
     "points": [
      [
-      "(X_l) + (1)*(0 mm)",
-      "-(zl_lli + lip_h_lower) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.01 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "-(zl_lli + lip_h_lower) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "-(zl_lli + lip_h_lower) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "-(zl_lli + lip_h_lower) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "-(zl_lli + lip_h_lower) + (1)*(0 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1366,12 +1366,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(X_l) + (1)*(0.781*round_r)",
-     "-(zl_lli + lip_h_lower) + (1)*(0 mm)"
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(zl_lli + lip_h_lower) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(X_l) + (1)*(0 mm)",
-     "-(zl_lli + lip_h_lower) + (1)*(0.781*round_r)"
+     "(X_l) + (1)*(-0.01 mm)",
+     "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(X_l) + (1)*(0.2729*round_r)",
@@ -1388,7 +1388,7 @@
    "params": {
     "name": "Round_Body_Lower_Rail",
     "sketch": "Sk_Round_Body_Lower_Rail",
-    "distance": "(Y_ulo) - (Y_llo + round_r)",
+    "distance": "(Y_ulo) - (Y_llo + round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1401,7 +1401,7 @@
    "params": {
     "name": "Sk_Round_Plate_Lower_Rail",
     "plane": "XZ",
-    "offset": "Y_llo + round_r"
+    "offset": "(Y_llo + round_r) + 0.05 mm"
    }
   },
   {
@@ -1409,24 +1409,24 @@
    "params": {
     "points": [
      [
-      "(Xp + wall) + (-1)*(0 mm)",
-      "-(zl_lli + lip_h_lower) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "-(zl_lli + lip_h_lower) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "-(zl_lli + lip_h_lower) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "-(zl_lli + lip_h_lower) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "-(zl_lli + lip_h_lower) + (1)*(0 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zl_lli + lip_h_lower) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1435,12 +1435,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(Xp + wall) + (-1)*(0.781*round_r)",
-     "-(zl_lli + lip_h_lower) + (1)*(0 mm)"
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(zl_lli + lip_h_lower) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(Xp + wall) + (-1)*(0 mm)",
-     "-(zl_lli + lip_h_lower) + (1)*(0.781*round_r)"
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "-(zl_lli + lip_h_lower) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(Xp + wall) + (-1)*(0.2729*round_r)",
@@ -1457,7 +1457,7 @@
    "params": {
     "name": "Round_Plate_Lower_Rail",
     "sketch": "Sk_Round_Plate_Lower_Rail",
-    "distance": "(Y_ulo) - (Y_llo + round_r)",
+    "distance": "(Y_ulo) - (Y_llo + round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1470,7 +1470,7 @@
    "params": {
     "name": "Sk_Round_Body_Upper_Lip",
     "plane": "XY",
-    "offset": "zl_lli + lip_h_lower"
+    "offset": "(zl_lli + lip_h_lower) + 0.05 mm"
    }
   },
   {
@@ -1478,24 +1478,24 @@
    "params": {
     "points": [
      [
-      "(X_l) + (1)*(0 mm)",
-      "(Y_ulo) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.01 mm)",
+      "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "(Y_ulo) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "(Y_ulo) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_ulo) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "(Y_ulo) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_ulo) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "(Y_ulo) + (1)*(0 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_ulo) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1504,12 +1504,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(X_l) + (1)*(0.781*round_r)",
-     "(Y_ulo) + (1)*(0 mm)"
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_ulo) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(X_l) + (1)*(0 mm)",
-     "(Y_ulo) + (1)*(0.781*round_r)"
+     "(X_l) + (1)*(-0.01 mm)",
+     "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(X_l) + (1)*(0.2729*round_r)",
@@ -1526,7 +1526,7 @@
    "params": {
     "name": "Round_Body_Upper_Lip",
     "sketch": "Sk_Round_Body_Upper_Lip",
-    "distance": "(zu_uli + lip_h - round_r) - (zl_lli + lip_h_lower)",
+    "distance": "(zu_uli + lip_h - round_r) - (zl_lli + lip_h_lower) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1539,7 +1539,7 @@
    "params": {
     "name": "Sk_Round_Plate_Upper_Lip",
     "plane": "XY",
-    "offset": "zl_lli + lip_h_lower"
+    "offset": "(zl_lli + lip_h_lower) + 0.05 mm"
    }
   },
   {
@@ -1547,24 +1547,24 @@
    "params": {
     "points": [
      [
-      "(Xp + wall) + (-1)*(0 mm)",
-      "(Y_ulo) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "(Y_ulo) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "(Y_ulo) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_ulo) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "(Y_ulo) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_ulo) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "(Y_ulo) + (1)*(0 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_ulo) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1573,12 +1573,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(Xp + wall) + (-1)*(0.781*round_r)",
-     "(Y_ulo) + (1)*(0 mm)"
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_ulo) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(Xp + wall) + (-1)*(0 mm)",
-     "(Y_ulo) + (1)*(0.781*round_r)"
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "(Y_ulo) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(Xp + wall) + (-1)*(0.2729*round_r)",
@@ -1595,7 +1595,7 @@
    "params": {
     "name": "Round_Plate_Upper_Lip",
     "sketch": "Sk_Round_Plate_Upper_Lip",
-    "distance": "(zu_uli + lip_h - round_r) - (zl_lli + lip_h_lower)",
+    "distance": "(zu_uli + lip_h - round_r) - (zl_lli + lip_h_lower) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1608,7 +1608,7 @@
    "params": {
     "name": "Sk_Round_Body_Upper_Rail",
     "plane": "XZ",
-    "offset": "Y_ulo + round_r"
+    "offset": "(Y_ulo + round_r) + 0.05 mm"
    }
   },
   {
@@ -1616,24 +1616,24 @@
    "params": {
     "points": [
      [
-      "(X_l) + (1)*(0 mm)",
-      "-(zu_uli + lip_h) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.01 mm)",
+      "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "-(zu_uli + lip_h) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "-(zu_uli + lip_h) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(zu_uli + lip_h) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "-(zu_uli + lip_h) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zu_uli + lip_h) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "-(zu_uli + lip_h) + (1)*(0 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zu_uli + lip_h) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1642,12 +1642,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(X_l) + (1)*(0.781*round_r)",
-     "-(zu_uli + lip_h) + (1)*(0 mm)"
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(zu_uli + lip_h) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(X_l) + (1)*(0 mm)",
-     "-(zu_uli + lip_h) + (1)*(0.781*round_r)"
+     "(X_l) + (1)*(-0.01 mm)",
+     "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(X_l) + (1)*(0.2729*round_r)",
@@ -1664,7 +1664,7 @@
    "params": {
     "name": "Round_Body_Upper_Rail",
     "sketch": "Sk_Round_Body_Upper_Rail",
-    "distance": "(0 mm) - (Y_ulo + round_r)",
+    "distance": "(0 mm) - (Y_ulo + round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1677,7 +1677,7 @@
    "params": {
     "name": "Sk_Round_Plate_Upper_Rail",
     "plane": "XZ",
-    "offset": "Y_ulo + round_r"
+    "offset": "(Y_ulo + round_r) + 0.05 mm"
    }
   },
   {
@@ -1685,24 +1685,24 @@
    "params": {
     "points": [
      [
-      "(Xp + wall) + (-1)*(0 mm)",
-      "-(zu_uli + lip_h) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "-(zu_uli + lip_h) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "-(zu_uli + lip_h) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(zu_uli + lip_h) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "-(zu_uli + lip_h) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zu_uli + lip_h) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "-(zu_uli + lip_h) + (1)*(0 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(zu_uli + lip_h) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1711,12 +1711,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(Xp + wall) + (-1)*(0.781*round_r)",
-     "-(zu_uli + lip_h) + (1)*(0 mm)"
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(zu_uli + lip_h) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(Xp + wall) + (-1)*(0 mm)",
-     "-(zu_uli + lip_h) + (1)*(0.781*round_r)"
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "-(zu_uli + lip_h) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(Xp + wall) + (-1)*(0.2729*round_r)",
@@ -1733,7 +1733,7 @@
    "params": {
     "name": "Round_Plate_Upper_Rail",
     "sketch": "Sk_Round_Plate_Upper_Rail",
-    "distance": "(0 mm) - (Y_ulo + round_r)",
+    "distance": "(0 mm) - (Y_ulo + round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1746,7 +1746,7 @@
    "params": {
     "name": "Sk_Round_Body_Front",
     "plane": "XY",
-    "offset": "zu_uli + lip_h"
+    "offset": "(zu_uli + lip_h) + 0.05 mm"
    }
   },
   {
@@ -1754,24 +1754,24 @@
    "params": {
     "points": [
      [
-      "(X_l) + (1)*(0 mm)",
-      "(0 mm) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.01 mm)",
+      "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "(0 mm) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "(0 mm) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "(0 mm) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "(0 mm) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(0 mm) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "(0 mm) + (1)*(0 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(0 mm) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1780,12 +1780,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(X_l) + (1)*(0.781*round_r)",
-     "(0 mm) + (1)*(0 mm)"
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(0 mm) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(X_l) + (1)*(0 mm)",
-     "(0 mm) + (1)*(0.781*round_r)"
+     "(X_l) + (1)*(-0.01 mm)",
+     "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(X_l) + (1)*(0.2729*round_r)",
@@ -1802,7 +1802,7 @@
    "params": {
     "name": "Round_Body_Front",
     "sketch": "Sk_Round_Body_Front",
-    "distance": "(z_front_top - round_r) - (zu_uli + lip_h)",
+    "distance": "(z_front_top - round_r) - (zu_uli + lip_h) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1815,7 +1815,7 @@
    "params": {
     "name": "Sk_Round_Plate_Front",
     "plane": "XY",
-    "offset": "zu_uli + lip_h"
+    "offset": "(zu_uli + lip_h) + 0.05 mm"
    }
   },
   {
@@ -1823,24 +1823,24 @@
    "params": {
     "points": [
      [
-      "(Xp + wall) + (-1)*(0 mm)",
-      "(0 mm) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "(0 mm) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "(0 mm) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(0 mm) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "(0 mm) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(0 mm) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "(0 mm) + (1)*(0 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(0 mm) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1849,12 +1849,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(Xp + wall) + (-1)*(0.781*round_r)",
-     "(0 mm) + (1)*(0 mm)"
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(0 mm) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(Xp + wall) + (-1)*(0 mm)",
-     "(0 mm) + (1)*(0.781*round_r)"
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "(0 mm) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(Xp + wall) + (-1)*(0.2729*round_r)",
@@ -1871,7 +1871,7 @@
    "params": {
     "name": "Round_Plate_Front",
     "sketch": "Sk_Round_Plate_Front",
-    "distance": "(z_front_top - round_r) - (zu_uli + lip_h)",
+    "distance": "(z_front_top - round_r) - (zu_uli + lip_h) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1884,7 +1884,7 @@
    "params": {
     "name": "Sk_Round_Body_Front_Top",
     "plane": "XZ",
-    "offset": "round_r"
+    "offset": "(round_r) + 0.05 mm"
    }
   },
   {
@@ -1892,24 +1892,24 @@
    "params": {
     "points": [
      [
-      "(X_l) + (1)*(0 mm)",
-      "-(z_front_top) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.01 mm)",
+      "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "-(z_front_top) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "-(z_front_top) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(z_front_top) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "-(z_front_top) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_front_top) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "-(z_front_top) + (1)*(0 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_front_top) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1918,12 +1918,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(X_l) + (1)*(0.781*round_r)",
-     "-(z_front_top) + (1)*(0 mm)"
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(z_front_top) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(X_l) + (1)*(0 mm)",
-     "-(z_front_top) + (1)*(0.781*round_r)"
+     "(X_l) + (1)*(-0.01 mm)",
+     "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(X_l) + (1)*(0.2729*round_r)",
@@ -1940,7 +1940,7 @@
    "params": {
     "name": "Round_Body_Front_Top",
     "sketch": "Sk_Round_Body_Front_Top",
-    "distance": "(Y_fc0) - (round_r)",
+    "distance": "(Y_fc0) - (round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -1953,7 +1953,7 @@
    "params": {
     "name": "Sk_Round_Plate_Front_Top",
     "plane": "XZ",
-    "offset": "round_r"
+    "offset": "(round_r) + 0.05 mm"
    }
   },
   {
@@ -1961,24 +1961,24 @@
    "params": {
     "points": [
      [
-      "(Xp + wall) + (-1)*(0 mm)",
-      "-(z_front_top) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "-(z_front_top) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "-(z_front_top) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(z_front_top) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "-(z_front_top) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_front_top) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "-(z_front_top) + (1)*(0 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_front_top) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -1987,12 +1987,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(Xp + wall) + (-1)*(0.781*round_r)",
-     "-(z_front_top) + (1)*(0 mm)"
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(z_front_top) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(Xp + wall) + (-1)*(0 mm)",
-     "-(z_front_top) + (1)*(0.781*round_r)"
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "-(z_front_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(Xp + wall) + (-1)*(0.2729*round_r)",
@@ -2009,7 +2009,7 @@
    "params": {
     "name": "Round_Plate_Front_Top",
     "sketch": "Sk_Round_Plate_Front_Top",
-    "distance": "(Y_fc0) - (round_r)",
+    "distance": "(Y_fc0) - (round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -2022,7 +2022,7 @@
    "params": {
     "name": "Sk_Round_Body_Step",
     "plane": "XY",
-    "offset": "z_front_top"
+    "offset": "(z_front_top) + 0.05 mm"
    }
   },
   {
@@ -2030,24 +2030,24 @@
    "params": {
     "points": [
      [
-      "(X_l) + (1)*(0 mm)",
-      "(Y_fc0) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.01 mm)",
+      "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "(Y_fc0) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "(Y_fc0) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_fc0) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "(Y_fc0) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_fc0) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "(Y_fc0) + (1)*(0 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_fc0) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -2056,12 +2056,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(X_l) + (1)*(0.781*round_r)",
-     "(Y_fc0) + (1)*(0 mm)"
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_fc0) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(X_l) + (1)*(0 mm)",
-     "(Y_fc0) + (1)*(0.781*round_r)"
+     "(X_l) + (1)*(-0.01 mm)",
+     "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(X_l) + (1)*(0.2729*round_r)",
@@ -2078,7 +2078,7 @@
    "params": {
     "name": "Round_Body_Step",
     "sketch": "Sk_Round_Body_Step",
-    "distance": "(z_rear_top - round_r) - (z_front_top)",
+    "distance": "(z_rear_top - round_r) - (z_front_top) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -2091,7 +2091,7 @@
    "params": {
     "name": "Sk_Round_Plate_Step",
     "plane": "XY",
-    "offset": "z_front_top"
+    "offset": "(z_front_top) + 0.05 mm"
    }
   },
   {
@@ -2099,24 +2099,24 @@
    "params": {
     "points": [
      [
-      "(Xp + wall) + (-1)*(0 mm)",
-      "(Y_fc0) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "(Y_fc0) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "(Y_fc0) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_fc0) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "(Y_fc0) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_fc0) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "(Y_fc0) + (1)*(0 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_fc0) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -2125,12 +2125,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(Xp + wall) + (-1)*(0.781*round_r)",
-     "(Y_fc0) + (1)*(0 mm)"
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_fc0) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(Xp + wall) + (-1)*(0 mm)",
-     "(Y_fc0) + (1)*(0.781*round_r)"
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "(Y_fc0) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(Xp + wall) + (-1)*(0.2729*round_r)",
@@ -2147,7 +2147,7 @@
    "params": {
     "name": "Round_Plate_Step",
     "sketch": "Sk_Round_Plate_Step",
-    "distance": "(z_rear_top - round_r) - (z_front_top)",
+    "distance": "(z_rear_top - round_r) - (z_front_top) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -2160,7 +2160,7 @@
    "params": {
     "name": "Sk_Round_Body_Rear_Top",
     "plane": "XZ",
-    "offset": "Y_fc0 + round_r"
+    "offset": "(Y_fc0 + round_r) + 0.05 mm"
    }
   },
   {
@@ -2168,24 +2168,24 @@
    "params": {
     "points": [
      [
-      "(X_l) + (1)*(0 mm)",
-      "-(z_rear_top) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.01 mm)",
+      "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "-(z_rear_top) + (1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "-(z_rear_top) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "-(z_rear_top) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "-(z_rear_top) + (1)*(-0.05 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_rear_top) + (1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "-(z_rear_top) + (1)*(0 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_rear_top) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -2194,12 +2194,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(X_l) + (1)*(0.781*round_r)",
-     "-(z_rear_top) + (1)*(0 mm)"
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(z_rear_top) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(X_l) + (1)*(0 mm)",
-     "-(z_rear_top) + (1)*(0.781*round_r)"
+     "(X_l) + (1)*(-0.01 mm)",
+     "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(X_l) + (1)*(0.2729*round_r)",
@@ -2216,7 +2216,7 @@
    "params": {
     "name": "Round_Body_Rear_Top",
     "sketch": "Sk_Round_Body_Rear_Top",
-    "distance": "(Y_back - round_r) - (Y_fc0 + round_r)",
+    "distance": "(Y_back - round_r) - (Y_fc0 + round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -2229,7 +2229,7 @@
    "params": {
     "name": "Sk_Round_Plate_Rear_Top",
     "plane": "XZ",
-    "offset": "Y_fc0 + round_r"
+    "offset": "(Y_fc0 + round_r) + 0.05 mm"
    }
   },
   {
@@ -2237,24 +2237,24 @@
    "params": {
     "points": [
      [
-      "(Xp + wall) + (-1)*(0 mm)",
-      "-(z_rear_top) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "-(z_rear_top) + (1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "-(z_rear_top) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "-(z_rear_top) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "-(z_rear_top) + (1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_rear_top) + (1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "-(z_rear_top) + (1)*(0 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "-(z_rear_top) + (1)*(-0.01 mm)"
      ]
     ]
    }
@@ -2263,12 +2263,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(Xp + wall) + (-1)*(0.781*round_r)",
-     "-(z_rear_top) + (1)*(0 mm)"
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "-(z_rear_top) + (1)*(-0.01 mm)"
     ],
     "end": [
-     "(Xp + wall) + (-1)*(0 mm)",
-     "-(z_rear_top) + (1)*(0.781*round_r)"
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "-(z_rear_top) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(Xp + wall) + (-1)*(0.2729*round_r)",
@@ -2285,7 +2285,7 @@
    "params": {
     "name": "Round_Plate_Rear_Top",
     "sketch": "Sk_Round_Plate_Rear_Top",
-    "distance": "(Y_back - round_r) - (Y_fc0 + round_r)",
+    "distance": "(Y_back - round_r) - (Y_fc0 + round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -2298,7 +2298,7 @@
    "params": {
     "name": "Sk_Round_Body_Back",
     "plane": "XY",
-    "offset": "round_r"
+    "offset": "(round_r) + 0.05 mm"
    }
   },
   {
@@ -2306,24 +2306,24 @@
    "params": {
     "points": [
      [
-      "(X_l) + (1)*(0 mm)",
-      "(Y_back) + (-1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.01 mm)",
+      "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "(Y_back) + (-1)*(0.781*round_r)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(X_l) + (1)*(-0.05 mm)",
-      "(Y_back) + (-1)*(-0.05 mm)"
+      "(X_l) + (1)*(-0.1 mm)",
+      "(Y_back) + (-1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "(Y_back) + (-1)*(-0.05 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_back) + (-1)*(-0.1 mm)"
      ],
      [
-      "(X_l) + (1)*(0.781*round_r)",
-      "(Y_back) + (-1)*(0 mm)"
+      "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_back) + (-1)*(-0.01 mm)"
      ]
     ]
    }
@@ -2332,12 +2332,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(X_l) + (1)*(0.781*round_r)",
-     "(Y_back) + (-1)*(0 mm)"
+     "(X_l) + (1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_back) + (-1)*(-0.01 mm)"
     ],
     "end": [
-     "(X_l) + (1)*(0 mm)",
-     "(Y_back) + (-1)*(0.781*round_r)"
+     "(X_l) + (1)*(-0.01 mm)",
+     "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(X_l) + (1)*(0.2729*round_r)",
@@ -2354,7 +2354,7 @@
    "params": {
     "name": "Round_Body_Back",
     "sketch": "Sk_Round_Body_Back",
-    "distance": "(z_rear_top - round_r) - (round_r)",
+    "distance": "(z_rear_top - round_r) - (round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [
@@ -2367,7 +2367,7 @@
    "params": {
     "name": "Sk_Round_Plate_Back",
     "plane": "XY",
-    "offset": "round_r"
+    "offset": "(round_r) + 0.05 mm"
    }
   },
   {
@@ -2375,24 +2375,24 @@
    "params": {
     "points": [
      [
-      "(Xp + wall) + (-1)*(0 mm)",
-      "(Y_back) + (-1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.01 mm)",
+      "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "(Y_back) + (-1)*(0.781*round_r)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
      ],
      [
-      "(Xp + wall) + (-1)*(-0.05 mm)",
-      "(Y_back) + (-1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*(-0.1 mm)",
+      "(Y_back) + (-1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "(Y_back) + (-1)*(-0.05 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_back) + (-1)*(-0.1 mm)"
      ],
      [
-      "(Xp + wall) + (-1)*(0.781*round_r)",
-      "(Y_back) + (-1)*(0 mm)"
+      "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+      "(Y_back) + (-1)*(-0.01 mm)"
      ]
     ]
    }
@@ -2401,12 +2401,12 @@
    "command": "sketch.arc.three_point",
    "params": {
     "start": [
-     "(Xp + wall) + (-1)*(0.781*round_r)",
-     "(Y_back) + (-1)*(0 mm)"
+     "(Xp + wall) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))",
+     "(Y_back) + (-1)*(-0.01 mm)"
     ],
     "end": [
-     "(Xp + wall) + (-1)*(0 mm)",
-     "(Y_back) + (-1)*(0.781*round_r)"
+     "(Xp + wall) + (-1)*(-0.01 mm)",
+     "(Y_back) + (-1)*((0.98*round_r - sqrt(round_r^2 - (0.98*round_r + 0.01 mm)^2)))"
     ],
     "through": [
      "(Xp + wall) + (-1)*(0.2729*round_r)",
@@ -2423,7 +2423,7 @@
    "params": {
     "name": "Round_Plate_Back",
     "sketch": "Sk_Round_Plate_Back",
-    "distance": "(z_rear_top - round_r) - (round_r)",
+    "distance": "(z_rear_top - round_r) - (round_r) - 2*0.05 mm",
     "profiles": "all",
     "operation": "cut",
     "targets": [

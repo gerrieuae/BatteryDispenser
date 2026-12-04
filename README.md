@@ -33,8 +33,9 @@ Body on its left side wall, walls up; plate on its outer face, clips and ribs up
 | `AAA_Dispenser_Test.sc` | **Test piece v2** design (`python gen.py test` → `dispenser_test.json`): 3 NiMH, 6 alkaline, two back hooks; otherwise the same settings as the main design (approved test print). The previous version is in `backup/test_v3/` |
 | `AAA_Dispenser_Test_Body.3mf`, `AAA_Dispenser_Test_Plate.3mf` | Test piece v2 print files (export: `solidcraft-cli run exp_test.json --in ..\AAA_Dispenser_Test.sc`). The first test piece is in `backup/test_v1/`, v2 with three bottom hooks in `backup/test_v2/`. All files from before the 5-hook change are in `backup/v_before_5clips/` |
 | `AAA_Dispenser_Test_PrintPlate.3mf`, `AAA_AA_Dispenser_Test_PrintPlate.3mf` | Both test parts in one file, laid out side by side (10 mm apart) in print orientation: open and slice |
-| `Clip_Test_Frame.3mf`, `Clip_Test_Side.3mf` | **Clip test** (about 10 minutes): the back-bottom corner of both parts with one back hook, one bottom hook and the ribs. `python gen.py cliptest` builds the main design with the clip test bodies, but SolidCraft currently fails to cut them out of the full-height body ("boolean Intersect: no result"); the files here are from the last build where it worked and match the current hooks |
+| `Clip_Test_Frame.3mf`, `Clip_Test_Side.3mf` | **Clip test** (about 10 minutes): the back-bottom corner of both parts with one back hook, one bottom hook and the ribs. `python gen.py cliptest` builds the main design with the clip test bodies (it builds again; it used to fail with "boolean Intersect: no result"); the files here match the current hooks |
 | `AAA_Dispenser.step` | STEP export, assembled |
+| `AAA_Dispenser_AAA_AAA.sc` (+ `_Body.3mf`, `_Plate.3mf`, `.step`), `parameters_AAA_AAA.csv` | **AAA + AAA**: the main design with both columns labelled AAA, for when there are no rechargeables (`python gen.py aaa` → `dispenser_aaa.json`, export with `exp_aaa_aaa.json`). The plate is the same as the main design's |
 | `AAA_AA_Dispenser.sc` | **AAA + AA variant**: AAA in the front column, AA in the rear column (labels AAA / AA) |
 | `AAA_AA_Dispenser_Body.3mf`, `AAA_AA_Dispenser_Plate.3mf` | Print files of the AAA + AA variant: 10 AAA + 10 (11) AA |
 | `AAA_AA_Dispenser_Test.sc`, `AAA_AA_Dispenser_Test_Body.3mf`, `AAA_AA_Dispenser_Test_Plate.3mf` | Short test piece of the AAA + AA variant (3 AAA, 5 AA, two back hooks, otherwise the same as the AAA + AA design; `python gen.py aatest` → `dispenser_aa_test.json`, export with `exp_aa_test.json`) |
@@ -105,9 +106,21 @@ Or rebuild the whole design from the generator:
 ```
 cd .build
 python gen.py
-solidcraft-cli run dispenser.json --in empty.sc --save ..\AAA_Dispenser.sc
+python check.py dispenser.json --save ..\AAA_Dispenser.sc
 solidcraft-cli run exp.json --in ..\AAA_Dispenser.sc
 ```
+
+### Warnings are errors
+
+Every variant builds without a single warning. `check.py` builds a script (on `empty.sc`) or opens a saved design, lists every feature with an error or a warning, and fails if there is one. With `--save` it saves the design only when the build is clean:
+
+```
+cd .build
+python check.py dispenser.json --save ..\AAA_Dispenser.sc
+python check.py ..\AAA_Dispenser.sc
+```
+
+The usual warning is "Boolean retry": a cutter face, edge or vertex lies exactly on a face of the part, so the kernel nudges the cutter and tries again. That is slow (a clean build takes about 16 s, the old one with 22 retries about 2 minutes) and can go wrong. In `gen.py` no cutter starts, ends or touches exactly on a face: the lead-in cutters start 0.1 mm lower and 0.1 mm inside the slot, the edge cutters stop 0.05 mm short of their ends and their arcs run 0.01 mm past the faces, and the rear step label stays clear of the step's rounded top edge.
 
 ## Printing (Bambu P1S)
 

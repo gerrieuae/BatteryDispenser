@@ -4,6 +4,7 @@
 #   python gen.py aatest -> dispenser_aa_test.json  short AAA + AA test piece (3 AAA, 5 AA)
 #   python gen.py cliptest -> dispenser_cliptest.json  main design + clip test bodies
 #   python gen.py test -> dispenser_test.json  short AAA test piece v2
+#   python gen.py aaa  -> dispenser_aaa.json  main design with both labels "AAA" (no rechargeables)
 #   solidcraft-cli run dispenser.json    --in empty.sc --save ..\AAA_Dispenser.sc
 #   solidcraft-cli run dispenser_aa.json --in empty.sc --save ..\AAA_AA_Dispenser.sc
 #
@@ -28,6 +29,7 @@ ARG = sys.argv[1].lower() if len(sys.argv) > 1 else ""
 AATEST = ARG == "aatest"   # AAA + AA short test piece: 3 AAA, 5 AA
 AA = ARG == "aa" or AATEST
 TEST = ARG == "test"   # AAA test piece v2: shorter lower tray, higher lower lip
+LABEL_AAA = ARG == "aaa"   # main design, both columns labelled AAA
 CLIPTEST = ARG == "cliptest"   # main design + the clip test cut out of it (SolidCraft currently fails that cut)
 SHORT = TEST or AATEST  # short test pieces: fewer batteries, lower rear step, smaller labels, 2 back hooks
 C = []
@@ -49,8 +51,8 @@ def poly(name, pts, offset="0 mm", fillet=None):
 # ---- parameters: what you normally change
 P("count_upper", "3" if SHORT else "10", "Batteries in the front column + upper tray", unit="")
 P("count_lower", "6" if TEST else "5" if AATEST else "10", "Batteries in the rear column + lower tray (at least this many)", unit="")
-P("label_upper", "AAA" if AA else "NiMH", "Text on the front", unit="text")
-P("label_lower", "AA" if AA else "ALK", "Text on the rear step", unit="text")
+P("label_upper", "AAA" if AA or LABEL_AAA else "NiMH", "Text on the front", unit="text")
+P("label_lower", "AA" if AA else "AAA" if LABEL_AAA else "ALK", "Text on the rear step", unit="text")
 # batteries and fit
 P("front_d", "10.5 mm", "Front column battery diameter (AAA: 10.5 max per IEC)")
 P("front_l", "44.5 mm", "Front column battery length (AAA: 43.6..44.5)")
@@ -154,16 +156,19 @@ A("solid.extrude", name="Upper_Path", sketch="Sk_Upper_Path", start_offset="X_up
   profiles="all", operation="cut", targets=["Body"])
 
 # lead-in chamfers: tapered cuts. The front column's back side is not chamfered
-# (that wall carries on up as the rear step).
-def funnel(name, x0, z0, y_front, y_back, dist):
-    A("sketch.create", name="Sk_" + name, plane="XY", offset=z0)
-    A("sketch.line", closed=True, points=[[x0, y_front], ["Xp", y_front],
-                                          ["Xp", y_back], [x0, y_back]])
+# (that wall carries on up as the rear step). Each cutter starts e below the chamfer
+# with its outline e inside the slot (the same 45 deg planes), and ends 1 mm above the
+# top, so none of its faces lies on a face of the body (that makes the boolean retry).
+def funnel(name, x0, z0, y_front, y_back, dist, e="0.1 mm"):
+    A("sketch.create", name="Sk_" + name, plane="XY", offset=f"({z0}) - {e}")
+    A("sketch.line", closed=True, points=[[f"({x0}) + {e}", f"({y_front}) + {e}"], [f"Xp - {e}", f"({y_front}) + {e}"],
+                                          [f"Xp - {e}", y_back], [f"({x0}) + {e}", y_back]])
     A("sketch.finish")
-    A("solid.extrude", name=name, sketch="Sk_" + name, distance=dist, taper="45 deg",
+    A("solid.extrude", name=name, sketch="Sk_" + name, distance=f"({dist}) + {e}", taper="45 deg",
       profiles="all", operation="cut", targets=["Body", "Plate"])
-funnel("Rear_Lead_In", "X_lo0", "z_rear_top - top_chamfer", "Y_rc1", "Y_rc0", "top_chamfer + 1 mm")
-funnel("Front_Lead_In", "X_up0", "z_front_top - top_chamfer", "Y_fc1", "Y_fc0 - top_chamfer - 0.05 mm", "top_chamfer")
+funnel("Rear_Lead_In", "X_lo0", "z_rear_top - top_chamfer", "Y_rc1", "Y_rc0 - 0.1 mm", "top_chamfer + 1 mm")
+# back side 1.05 mm short of the divider: 1 mm above the top it is still 0.05 mm in front of the rear step
+funnel("Front_Lead_In", "X_up0", "z_front_top - top_chamfer", "Y_fc1", "Y_fc0 - top_chamfer - 1.05 mm", "top_chamfer + 1 mm")
 
 # view slits through both side walls
 A("solid.box", name="Rear_Slit", length="w_out + 2 mm", width="slit_w",
@@ -184,14 +189,18 @@ def label(name, text_param, offset, z_base):
     A("solid.extrude", name=name, sketch="Sk_" + name, distance="label_depth + 0.05 mm", direction="negative",
       profiles="all", operation="cut", targets=["Body"])
 label("Label_Upper", "label_upper", "0 mm", "z_front_top - label_size - 5 mm")
-label("Label_Lower", "label_lower", "Y_fc0", "(z_front_top + z_rear_top)/2 - label_size/2")
+# centred on the flat part of the step face (below its rounded top edge): on the short test
+# pieces a label reaching exactly to the start of the round made the cut retry
+label("Label_Lower", "label_lower", "Y_fc0", "(z_front_top + z_rear_top - round_r)/2 - label_size/2")
 
 # ---- rounded outer edges of the two side faces (body left face, plate outer face):
 # a sketched cutter (square minus quarter circle) along each straight edge of the outline.
 # It stops round_r short of the rounded profile corners; plain corners keep the full length.
 # Arc centre 2 % of round_r further in than a tangent round, so the arc crosses the
-# faces at a small angle (a tangent touch defeats the boolean); the cutter also
-# reaches 0.05 mm outside both faces. Arc ends: 0.781*r from the corner, mid 0.2729*r.
+# faces at a small angle (a tangent touch defeats the boolean). The arc runs on 0.01 mm
+# past both faces (ends at v_arc = 0.839*r from the corner, mid 0.2729*r) and the cutter
+# reaches 0.1 mm outside them, and each cutter stops 0.05 mm short of its ends: a cutter
+# vertex or end face lying exactly on a face of the part makes the boolean retry.
 def edge_cutter(name, target, cx, ux, along, face, inward, lo, hi):
     """cx: side face X, ux: +1/-1 into the part; along: 'Y' or 'Z' (edge direction);
     face: the other face's coordinate (Z for along Y, Y for along Z); inward: +1/-1 into the part."""
@@ -200,14 +209,15 @@ def edge_cutter(name, target, cx, ux, along, face, inward, lo, hi):
     else:                # sketch on XY: x = X, y = Y, extrude along +Z
         plane, cy, vy = "XY", f"({face})", inward
     pt = lambda u, v: [f"({cx}) + ({ux})*({u})", f"{cy} + ({vy})*({v})"]
-    e = "0.05 mm"
-    A("sketch.create", name="Sk_" + name, plane=plane, offset=lo)   # (extending these 0.05 mm past the ends breaks Round_Plate_Bottom on the full-size plate)
-    A("sketch.line", points=[pt("0 mm", "0.781*round_r"), pt("-" + e, "0.781*round_r"),
-                             pt("-" + e, "-" + e), pt("0.781*round_r", "-" + e), pt("0.781*round_r", "0 mm")])
-    A("sketch.arc.three_point", start=pt("0.781*round_r", "0 mm"), end=pt("0 mm", "0.781*round_r"),
+    e, d, gap = "0.1 mm", "0.01 mm", "0.05 mm"   # e != gap: where two cutters meet at an inside corner their faces must not coincide
+    va = f"(0.98*round_r - sqrt(round_r^2 - (0.98*round_r + {d})^2))"   # arc crosses u = -d (and v = -d) here
+    A("sketch.create", name="Sk_" + name, plane=plane, offset=f"({lo}) + {gap}")
+    A("sketch.line", points=[pt("-" + d, va), pt("-" + e, va),
+                             pt("-" + e, "-" + e), pt(va, "-" + e), pt(va, "-" + d)])
+    A("sketch.arc.three_point", start=pt(va, "-" + d), end=pt("-" + d, va),
       through=pt("0.2729*round_r", "0.2729*round_r"))
     A("sketch.finish")
-    A("solid.extrude", name=name, sketch="Sk_" + name, distance=f"({hi}) - ({lo})",
+    A("solid.extrude", name=name, sketch="Sk_" + name, distance=f"({hi}) - ({lo}) - 2*{gap}",
       profiles="all", operation="cut", targets=[target])
 zll, zul = "zl_lli + lip_h_lower", "zu_uli + lip_h"
 outline_edges = [   # (name, along, face, inward, lo, hi): lo/hi shortened by round_r at rounded corners
@@ -330,5 +340,5 @@ if CLIPTEST:
 
 A("appearance.assign", bodies=["Body"], color="#4f8fd6")
 A("appearance.assign", bodies=["Plate"], color="#e8913a")
-json.dump({"commands": C}, open("dispenser_aa_test.json" if AATEST else "dispenser_aa.json" if AA else "dispenser_test.json" if TEST else "dispenser_cliptest.json" if CLIPTEST else "dispenser.json", "w"), indent=1)
+json.dump({"commands": C}, open("dispenser_aa_test.json" if AATEST else "dispenser_aa.json" if AA else "dispenser_test.json" if TEST else "dispenser_cliptest.json" if CLIPTEST else "dispenser_aaa.json" if LABEL_AAA else "dispenser.json", "w"), indent=1)
 print(len(C), "commands")
